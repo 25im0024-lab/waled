@@ -58,11 +58,11 @@
     load() { if (tts.supported) tts.voices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); },
     choose(spec, used = []) {
       const F = /(sonia|libby|hazel|susan|kate|serena|fiona|karen|samantha|zira|aria|jenny|olivia|natasha|emma|amy|female|moira|tessa|allison|ava|joanna|salli)/i;
-      const M = /(ryan|thomas|george|daniel|oliver|alfie|arthur|james|guy|davis|male|david|mark|rishi|lee|gordon|alex|fred|matthew|joey|brian)/i;
+      const M = /(ryan|thomas|george|daniel|oliver|alfie|arthur|james|guy|davis|(?<!fe)male|david|mark|rishi|lee|gordon|alex|fred|matthew|joey|brian)/i;
       let best = null, bs = -1e9;
       for (const v of tts.voices) {
         let s = 0; const lang = v.lang.replace('_', '-');
-        if (spec.accent && lang.toLowerCase() === spec.accent.toLowerCase()) s += 4; else if (spec.accent && lang.slice(0, 2) === spec.accent.slice(0, 2)) s += 1;
+        if (spec.accent && lang.toLowerCase() === spec.accent.toLowerCase()) s += 20; else if (spec.accent && lang.slice(0, 2) === spec.accent.slice(0, 2)) s += 1;
         if (spec.g === 'f') s += F.test(v.name) ? 3 : M.test(v.name) ? -3 : 0;
         if (spec.g === 'm') s += M.test(v.name) ? 3 : F.test(v.name) ? -3 : 0;
         if (/natural|online|neural/i.test(v.name)) s += 2;
@@ -79,6 +79,11 @@
       }
       if (new Set(used).size < Object.keys(speakers).length) Object.keys(out).forEach((id, i) => { out[id].pitch = [1, .8, 1.2, .9][i % 4]; });
       return out;
+    },
+    /* what the learner hears: the voices chosen for the current accent, and whether the device has any in that accent */
+    info() {
+      const f = tts.choose({ accent: E.S.accent, g: 'f' }), m = tts.choose({ accent: E.S.accent, g: 'm' }), acc = E.S.accent.toLowerCase();
+      return { f, m, exact: tts.voices.some(v => v.lang.replace('_', '-').toLowerCase() === acc), names: [...new Set([f, m].filter(Boolean).map(v => v.name + ' (' + v.lang.replace('_', '-') + ')'))] };
     },
     stop() { if (tts.supported) speechSynthesis.cancel(); },
     say(text, { slow, g = 'f', onend } = {}) {

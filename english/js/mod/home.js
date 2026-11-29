@@ -42,6 +42,11 @@
     $$('#view [data-t]').forEach(b => b.onclick = map[b.dataset.t]);
   }
 
+  function voiceBox() {
+    const t = E.tts; if (!t.supported) return '<p class="muted">⚠️ هذا المتصفح لا يدعم الصوت.</p>';
+    const i = t.info(), us = E.S.accent === 'en-US';
+    return `<div class="muted" style="margin:8px 0"><button id="s-test">🔊 جرّب الصوت · Test voice</button><br>الصوت المستخدم: <span dir="ltr">${i.names.length ? i.names.map(esc).join(' · ') : 'لا يوجد'}</span>${i.exact ? '' : `<br>⚠️ لا يوجد على جهازك صوت ${us ? 'أمريكي' : 'بريطاني'}. ${/iPhone|iPad|Mac/.test(navigator.userAgent) ? 'على آيفون/آيباد: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← English ← United States، ثم نزّل صوتًا بجودة Enhanced أو Premium (مثل Ava أو Samantha أو Nathan).' : 'على أندرويد: الإعدادات ← اللغة ← تحويل النص إلى كلام ← ثبّت بيانات English (United States).'} ثم أعد فتح التطبيق.`}</div>`;
+  }
   function render() {
     const S = E.S, due = E.srs.due(E.mod.words ? E.mod.words.all.map(x => x.key) : []).length, goalPct = Math.min(100, Math.round(100 * E.todayXp() / S.goal));
     const tiles = [
@@ -65,6 +70,7 @@
         <label>هدف اليوم (XP)<br><select id="s-goal">${[15, 30, 50, 80].map(g => `<option ${S.goal === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
         <label><input type="checkbox" id="s-snd" ${S.sound ? 'checked' : ''}> أصوات التصحيح · Sound effects</label>
       </div>
+      ${voiceBox()}
       <div class="row"><button id="exp">⬇️ نسخة احتياطية · Export</button><label class="muted">استيراد: <input type="file" id="imp" accept=".json"></label><button class="bad" id="rst">مسح التقدّم · Reset</button></div>
       <p class="muted">التقدّم محفوظ في متصفحك فقط. صدّر نسخة احتياطية من وقت لآخر.${S.lastExport ? '' : ' (لم تُصدّر نسخة بعد)'}</p></div>${E.ai ? E.ai.panel() : ''}`;
     if (E.ai) E.ai.bindPanel();
@@ -72,6 +78,7 @@
     $$('#view [data-go]').forEach(b => b.onclick = () => E.show(b.dataset.go));
     $$('#view [data-lv]').forEach(b => b.onclick = () => { S.level = b.dataset.lv; E.save(); render(); });
     const on = (id, fn) => $(id).onchange = e => { fn(e); E.save(); };
+    if ($('#s-test')) $('#s-test').onclick = () => E.say('Hello! Welcome to our store. How can I help you today?');
     on('#s-hints', e => { S.hints = e.target.value; }); on('#s-acc', e => { S.accent = e.target.value; E.tts.load(); }); on('#s-slow', e => { S.slow = e.target.value === '1'; });
     on('#s-goal', e => { S.goal = +e.target.value; render(); }); on('#s-snd', e => { S.sound = e.target.checked; });
     $('#exp').onclick = () => { S.lastExport = Date.now(); E.save(); E.download('english-hub-progress.json', JSON.stringify(S, null, 1)); };
