@@ -140,7 +140,7 @@
   W("manage", [
     ["oversee", "يشرف على", "formal", "إشراف", "She oversees the sales floor.", "هي تشرف على قاعة البيع."],
     ["handle", "يتولّى", "neutral", "يتعامل مع أمر", "I'll handle this customer.", "سأتولّى هذا الزبون."]]);
-  W("organise", [
+  W("organize", [
     ["coordinate", "ينسّق", "formal", "ينسّق بين أطراف", "He coordinates the deliveries.", "ينسّق عمليات التوصيل."],
     ["arrange", "يرتّب", "neutral", "ترتيب الأشياء أو المواعيد", "Can you arrange a meeting?", "هل تستطيع ترتيب اجتماع؟"]], "ينظّم");
   W("attend", [
@@ -169,7 +169,7 @@
   W("resign", [
     ["step down", "يتنحّى", "neutral", "ترك منصب", "The manager stepped down last month.", "تنحّى المدير الشهر الماضي."],
     ["quit", "يترك العمل", "casual", "عامية", "He quit his job.", "ترك عمله."]]);
-  W("apologise", [
+  W("apologize", [
     ["offer my sincere apologies", "أقدّم اعتذاري الصادق", "formal", "اعتذار رسمي", "I offer my sincere apologies for the delay.", "أقدّم اعتذاري الصادق عن التأخير."],
     ["owe you an apology", "أدين لك باعتذار", "neutral", "اعتراف بالخطأ", "I owe you an apology.", "أدين لك باعتذار."]]);
 
@@ -193,9 +193,9 @@
     ["client", "عميل", "formal", "لخدمات مهنية", "Our clients value quality.", "عملاؤنا يقدّرون الجودة."],
     ["shopper", "متسوّق", "neutral", "من يتسوّق", "The mall attracts many shoppers.", "يجذب المول متسوّقين كثيرين."],
     ["patron", "زبون دائم", "formal", "رسمية وراقية", "Our patrons enjoy fine service.", "يستمتع زبائننا بخدمة راقية."]]);
-  W("shop assistant", [
-    ["sales associate", "موظف مبيعات", "neutral", "المسمّى الأمريكي", "A sales associate will help you.", "سيساعدك موظف مبيعات."],
-    ["sales representative", "ممثّل مبيعات", "formal", "مسمّى رسمي", "A sales representative will call you.", "سيتّصل بك ممثّل مبيعات."]]);
+  W("sales associate", [
+    ["sales representative", "ممثّل مبيعات", "formal", "مسمّى رسمي", "A sales representative will call you.", "سيتّصل بك ممثّل مبيعات."],
+    ["store clerk", "موظف المتجر", "casual", "عامية أمريكية", "Ask the store clerk for help.", "اطلب المساعدة من موظف المتجر."]]);
   W("salary", [
     ["earnings", "دخل", "neutral", "ما يكسبه", "His earnings increased this year.", "ارتفع دخله هذا العام."],
     ["compensation", "تعويضات ومزايا", "formal", "راتب مع المزايا", "The package includes compensation and benefits.", "تشمل الحزمة تعويضات ومزايا."],
@@ -239,8 +239,6 @@
   W("out of stock", [
     ["sold out", "نفد", "neutral", "انتهى كله", "That size is sold out.", "نفد ذلك المقاس."],
     ["unavailable", "غير متوفر", "formal", "رسمية", "The item is currently unavailable.", "القطعة غير متوفرة حاليًا."]]);
-  W("queue", [
-    ["line", "طابور", "neutral", "الكلمة الأمريكية", "Please wait in line.", "يرجى الانتظار في الطابور."]]);
   W("best seller", [
     ["top seller", "الأكثر مبيعًا", "neutral", "تسويق", "This is our top seller.", "هذا هو الأكثر مبيعًا لدينا."],
     ["customer favorite", "المفضّل لدى الزبائن", "neutral", "جذّاب في الإعلان", "It's a customer favorite.", "إنه المفضّل لدى الزبائن."]]);
@@ -261,9 +259,6 @@
     ["label", "ماركة", "casual", "في عالم الموضة", "It's a luxury label.", "إنها ماركة فاخرة."]]);
   W("shirt", [
     ["top", "قطعة علوية", "casual", "للقمصان والبلوزات", "That top goes well with jeans.", "تلك القطعة العلوية تناسب الجينز."]]);
-  W("trousers", [
-    ["pants", "بنطلون", "neutral", "الكلمة الأمريكية", "These pants are on sale.", "هذه البناطيل مخفّضة."],
+  W("pants", [
     ["slacks", "بنطلون رسمي", "formal", "بنطلون قماشي", "He wore dark slacks.", "ارتدى بنطلونًا قماشيًا داكنًا."]]);
-  W("trainers", [
-    ["sneakers", "حذاء رياضي", "neutral", "الكلمة الأمريكية", "I need new sneakers.", "أحتاج إلى حذاء رياضي جديد."]]);
 })();

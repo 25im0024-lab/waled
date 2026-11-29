@@ -13,7 +13,7 @@
         ex: [['I drink tea every morning. / I am drinking tea now.', 'أشرب الشاي كل صباح. / أنا أشرب الشاي الآن.'], ['I want a coffee.', 'أريد قهوة.']],
         warn: ['✗ I am wanting water.   ✓ I want water.', 'لا نقول wanting.'] }
     ], [
-      mc('Look! It ___ .', ['rains', 'is raining', 'rain'], 'is raining'), mc('She usually ___ at seven.', ['gets up', 'is getting up', 'get up'], 'gets up'), mc('They ___ football now.', ['play', 'are playing', 'plays'], 'are playing'),
+      mc('Look! It ___ .', ['rains', 'is raining', 'rain'], 'is raining'), mc('She usually ___ at seven.', ['gets up', 'is getting up', 'get up'], 'gets up'), mc('They ___ soccer now.', ['play', 'are playing', 'plays'], 'are playing'),
       mc('I ___ to music at the moment.', ['listen', 'am listening', 'listens'], 'am listening'), fill('He is ____ (run) in the park.', 'running', 'هو يركض في الحديقة.'), fill('We are ____ (make) dinner.', 'making', 'نحن نُعدّ العشاء.'),
       ord('She is reading a book now.', 'هي تقرأ كتابًا الآن.'), mc('I ___ the answer. (know)', ['know', 'am knowing', 'knowing'], 'know', 'أعرف الإجابة.', ['know is a state verb: no -ing.', 'know فعل حالة: لا نستخدم ing معه.'])
     ]),
@@ -25,7 +25,7 @@
       { t: ['Time words for the past: yesterday, last week, last year, two days ago, in 2010.', 'كلمات الزمن الماضي: yesterday, last week, two days ago, in 2010.'], ex: [['Where were you last night?', 'أين كنتَ ليلة أمس؟'], ['She was born in 1999.', 'وُلدت في 1999.']] }
     ], [
       mc('I ___ tired yesterday.', ['was', 'were', 'am'], 'was'), mc('They ___ in Dubai last week.', ['was', 'were', 'are'], 'were'), mc('___ she happy?', ['Was', 'Were', 'Did'], 'Was'), mc('We ___ at the party. (negative)', ["wasn't", "weren't", "didn't"], "weren't"),
-      fill('The film ____ boring. (was / were)', 'was', 'كان الفيلم مملًّا.'), fill('My parents ____ at home. (was / were)', 'were', 'كان والداي في البيت.'), ord('Where were you yesterday?', 'أين كنتَ أمس؟'), ord('He was not at work.', 'لم يكن في العمل.')
+      fill('The movie ____ boring. (was / were)', 'was', 'كان الفيلم مملًّا.'), fill('My parents ____ at home. (was / were)', 'were', 'كان والداي في البيت.'), ord('Where were you yesterday?', 'أين كنتَ أمس؟'), ord('He was not at work.', 'لم يكن في العمل.')
     ]),
 
     L('past-regular', 'A2', '📆', 'Past simple: regular verbs', 'الماضي البسيط: الأفعال المنتظمة', 'timeline:past simple', [
@@ -36,19 +36,19 @@
         warn: ["✗ I didn't watched.   ✓ I didn't watch.", 'بعد didn\'t نستخدم الفعل الأصلي.'] }
     ], [
       mc('He ___ in Jeddah in 2015.', ['live', 'lived', 'lives'], 'lived'), mc('We ___ English last year.', ['studied', 'studyed', 'study'], 'studied'), mc('She ___ the bus at the corner.', ['stoped', 'stopped', 'stop'], 'stopped'),
-      mc('I ___ call him. (negative)', ["didn't", "don't", "wasn't"], "didn't"), mc('___ you visit your uncle?', ['Did', 'Do', 'Were'], 'Did'), fill('They ____ (play) football yesterday.', 'played', 'لعبوا كرة القدم أمس.'),
+      mc('I ___ call him. (negative)', ["didn't", "don't", "wasn't"], "didn't"), mc('___ you visit your uncle?', ['Did', 'Do', 'Were'], 'Did'), fill('They ____ (play) soccer yesterday.', 'played', 'لعبوا كرة القدم أمس.'),
       fill("He didn't ____ (cook) dinner.", 'cook', 'لم يطبخ العشاء.'), ord('Did you watch the match?', 'هل شاهدتَ المباراة؟')
     ]),
 
     L('past-irregular', 'A2', '🕰️', 'Past simple: irregular verbs', 'الماضي البسيط: الأفعال الشاذّة', 'timeline:past simple', [
       { t: ['Many common verbs have special past forms. You must learn them.', 'كثير من الأفعال الشائعة لها صيغ ماضٍ خاصّة يجب حفظها.'],
         table: mkTable(['Base', 'Past', 'Base', 'Past'], [['go', 'went', 'see', 'saw'], ['have', 'had', 'eat', 'ate'], ['buy', 'bought', 'take', 'took'], ['come', 'came', 'make', 'made'], ['write', 'wrote', 'drink', 'drank'], ['give', 'gave', 'know', 'knew']]),
-        ex: [['I went to the market yesterday.', 'ذهبتُ إلى السوق أمس.'], ['She bought a new dress.', 'اشترت فستانًا جديدًا.'], ['We saw a good film.', 'شاهدنا فيلمًا جيدًا.']] },
+        ex: [['I went to the market yesterday.', 'ذهبتُ إلى السوق أمس.'], ['She bought a new dress.', 'اشترت فستانًا جديدًا.'], ['We saw a good movie.', 'شاهدنا فيلمًا جيدًا.']] },
       { t: ['Questions and negatives use did / didn\'t + the BASE verb, the same as regular verbs.', 'الأسئلة والنفي تستخدم did / didn\'t + الفعل الأصلي كما في الأفعال المنتظمة.'],
         ex: [['Did you go to school?', 'هل ذهبتَ إلى المدرسة؟'], ["She didn't eat breakfast.", 'لم تتناول الفطور.']], warn: ["✗ Did you went?   ✓ Did you go?", 'بعد did الفعل أصلي (go).'] }
     ], [
       mc('I ___ to Cairo last year.', ['go', 'went', 'goed'], 'went'), mc('She ___ a letter to her friend.', ['writed', 'wrote', 'write'], 'wrote'), mc('We ___ pizza for dinner.', ['ate', 'eated', 'eat'], 'ate'), mc('He ___ a new car.', ['buyed', 'bought', 'buys'], 'bought'),
-      fill('They ____ (come) late yesterday.', 'came', 'جاؤوا متأخرين أمس.'), fill('Did you ____ (see) the film?', 'see', 'هل شاهدتَ الفيلم؟'), ord('I did not have breakfast.', 'لم أتناول الفطور.'), tf('"Did he went?" is correct.', false, '', ['After did we use the base form: Did he go?', 'بعد did نستخدم الفعل الأصلي.'])
+      fill('They ____ (come) late yesterday.', 'came', 'جاؤوا متأخرين أمس.'), fill('Did you ____ (see) the movie?', 'see', 'هل شاهدتَ الفيلم؟'), ord('I did not have breakfast.', 'لم أتناول الفطور.'), tf('"Did he went?" is correct.', false, '', ['After did we use the base form: Did he go?', 'بعد did نستخدم الفعل الأصلي.'])
     ]),
 
     L('comparatives', 'A2', '📏', 'Comparatives and superlatives', 'المقارنة والتفضيل', 'compare', [
@@ -89,7 +89,7 @@
       { t: ['How often …? Answers: every day, once a week, twice a month, three times a year.', 'للسؤال How often …؟ نجيب: every day، once a week (مرّة في الأسبوع)، twice a month (مرتين في الشهر).'], ex: [['How often do you exercise?', 'كم مرة تتمرّن؟'], ['I go to the gym twice a week.', 'أذهب إلى النادي مرتين في الأسبوع.']],
         warn: ["✗ I never don't go.   ✓ I never go.  (never is already negative)", 'never نفي بحدّ ذاته فلا نضيف نفيًا آخر.'] }
     ], [
-      mc('He is ___ late. (0%)', ['never', 'always', 'often'], 'never'), mc('I ___ eat breakfast. (100%)', ['always', 'never', 'rarely'], 'always'), mc('She ___ goes to the cinema. (about 50%)', ['sometimes', 'always', 'never'], 'sometimes'),
+      mc('He is ___ late. (0%)', ['never', 'always', 'often'], 'never'), mc('I ___ eat breakfast. (100%)', ['always', 'never', 'rarely'], 'always'), mc('She ___ goes to the movie theater. (about 50%)', ['sometimes', 'always', 'never'], 'sometimes'),
       mc('How ___ do you visit your grandparents?', ['often', 'much', 'long'], 'often'), ord('I usually get up at six.', 'أستيقظ عادةً في السادسة.'), ord('She is always happy.', 'هي دائمًا سعيدة.'), fill('We go swimming ____ a week. (2 times)', 'twice', 'نذهب للسباحة مرتين في الأسبوع.'), tf('"I never don\'t eat meat" is correct.', false, '', ['never is already negative: I never eat meat.', 'never نفي بذاتها.'])
     ]),
 
@@ -110,7 +110,7 @@
       { t: ['Irregular: good → well, fast → fast, hard → hard, late → late. Use an adjective after be / look / feel; use an adverb after an action verb.', 'شاذّة: good → well، وfast وhard وlate بلا تغيير. بعد be نستخدم صفة، وبعد الأفعال الحركية نستخدم ظرفًا.'],
         ex: [['She is a good singer. She sings well.', 'هي مغنّية جيدة. تغنّي جيدًا.'], ['The exam was easy.', 'كان الامتحان سهلًا.']], warn: ['✗ She sings good.   ✓ She sings well.  (good = adjective: a good singer)', 'good صفة (a good singer)، وwell ظرف (sings well).'] }
     ], [
-      mc('She speaks ___.', ['slow', 'slowly', 'slowlyly'], 'slowly'), mc('He is a ___ driver.', ['careful', 'carefully', 'carefuly'], 'careful'), mc('They play football very ___.', ['good', 'well', 'goodly'], 'well'), mc('The train is ___ . (not slow)', ['fast', 'fastly', 'quickly'], 'fast'),
+      mc('She speaks ___.', ['slow', 'slowly', 'slowlyly'], 'slowly'), mc('He is a ___ driver.', ['careful', 'carefully', 'carefuly'], 'careful'), mc('They play soccer very ___.', ['good', 'well', 'goodly'], 'well'), mc('The train is ___ . (not slow)', ['fast', 'fastly', 'quickly'], 'fast'),
       fill('He answered the question ____ . (quick)', 'quickly', 'أجاب عن السؤال بسرعة.'), fill('She sings ____ . (good)', 'well', 'هي تغنّي جيدًا.'), ord('Please drive carefully.', 'من فضلك قُد بحذر.'), tf('"She works hardly" means she works a lot.', false, '', ['hardly means almost not. Say: She works hard.', 'hardly تعني «بالكاد». نقول She works hard.'])
     ]),
 

@@ -25,7 +25,7 @@ const unitHtml = (u, n) => `
     return `<tr><td colspan="2" class="sit"><span class="en">${esc(s.say[0])}</span> <span class="ar">— ${esc(s.say[1])}</span></td></tr>
     <tr><td class="en good">✅ ${esc(best[0])}<div class="why"><span class="en">${esc(best[2])}</span> <span class="ar">${esc(best[3])}</span></div></td><td class="en bad">❌ ${esc(bad[0])}<div class="why"><span class="en">${esc(bad[2])}</span> <span class="ar">${esc(bad[3])}</span></div></td></tr>`; }).join('')}</table>
   ${u.email ? `<h3>رسالة نموذجية · Model email</h3><div class="email"><div class="en"><b>Subject:</b> ${esc(u.email.subject)}</div>${u.email.body.map(l => `<div class="en">${esc(l[0])}<span class="ar sm"> — ${esc(l[1])}</span></div>`).join('')}</div>` : ''}
-  <p class="practice"><b>تدرّب · Practise:</b> <span class="muted">أنت · You:</span> <span class="en">${esc(u.ai.role[1])}</span> — <span class="muted">شريكك · Partner:</span> <span class="en">${esc(u.ai.role[0])}</span><br><span class="muted">الهدف · Goal:</span> <span class="en">${esc(u.ai.goal)}</span></p>
+  <p class="practice"><b>تدرّب · Practice:</b> <span class="muted">أنت · You:</span> <span class="en">${esc(u.ai.role[1])}</span> — <span class="muted">شريكك · Partner:</span> <span class="en">${esc(u.ai.role[0])}</span><br><span class="muted">الهدف · Goal:</span> <span class="en">${esc(u.ai.goal)}</span></p>
 </section>`;
 
 

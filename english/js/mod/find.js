@@ -4,7 +4,7 @@
   'use strict';
   const E = window.EL, { $, $$, esc } = E;
 
-  /* ---------- Arabic-friendly normalisation ---------- */
+  /* ---------- Arabic-friendly normalization ---------- */
   const SYN = [   // words people use for the same thing; every member is mapped to the first
     ['استرجاع', 'ارجاع', 'استرداد', 'ترجيع', 'رجوع', 'يرجع'],
     ['سعر', 'ثمن', 'تكلفه', 'تسعيره', 'كم'],

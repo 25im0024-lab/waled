@@ -145,8 +145,8 @@
     ["What's the price on this one?", "كم سعر هذا؟", "casual", "عامية"]]);
   U("retail", ["The price on the tag is the final price.", "السعر على البطاقة هو السعر النهائي."], [
     ["That's the final price, as marked on the tag.", "هذا هو السعر النهائي كما هو مكتوب على البطاقة.", "neutral", "أوضح وأكثر مهنية"]]);
-  U("retail", ["It's twenty per cent off today.", "عليه خصم عشرين بالمئة اليوم."], [
-    ["There's twenty percent off today.", "هناك خصم عشرين بالمئة اليوم.", "neutral", "الكتابة الأمريكية «percent»"],
+  U("retail", ["It's twenty percent off today.", "عليه خصم عشرين بالمئة اليوم."], [
+    ["There's twenty percent off today.", "هناك خصم عشرين بالمئة اليوم.", "neutral", "صيغة أخرى طبيعية"],
     ["It's discounted by twenty percent today.", "مخفّض بنسبة عشرين بالمئة اليوم.", "formal", "رسمية"]]);
   U("retail", ["Would you like to pay by cash or by card?", "هل تودّ الدفع نقدًا أم بالبطاقة؟"], [
     ["How would you like to pay: cash or card?", "كيف تودّ الدفع: نقدًا أم بالبطاقة؟", "neutral", "قصيرة وواضحة"],
@@ -217,7 +217,7 @@
     ["Valid until sold out.", "ساري حتى النفاد.", "casual", "مختصرة للإعلان"]]);
   U("retail", ["The sale starts on Thursday and ends on Sunday.", "يبدأ التخفيض الخميس وينتهي الأحد."], [
     ["The sale runs from Thursday through Sunday.", "يستمر التخفيض من الخميس حتى الأحد.", "neutral", "«through» شاملة اليوم الأخير"]]);
-  U("retail", ["We have up to fifty per cent off selected items.", "لدينا خصم يصل إلى خمسين بالمئة على قطع مختارة."], [
+  U("retail", ["We have up to fifty percent off selected items.", "لدينا خصم يصل إلى خمسين بالمئة على قطع مختارة."], [
     ["Select items are discounted by up to fifty percent.", "قطع مختارة مخفّضة بنسبة تصل إلى خمسين بالمئة.", "formal", "رسمية"]]);
   U("retail", ["Follow us on Instagram for new offers.", "تابعونا على إنستغرام لعروض جديدة."], [
     ["Follow us on Instagram to stay up to date on our latest offers.", "تابعنا على إنستغرام لتبقى على اطلاع بأحدث العروض.", "neutral", "أوضح"]]);

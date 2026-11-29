@@ -18,7 +18,7 @@
 
     L('past-continuous', 'B1', '🎬', 'Past continuous', 'الماضي المستمر', 'timeline:past continuous,past simple', [
       { t: ['was / were + verb-ing = an action in progress at a moment in the past. Often used with the past simple: a long action (past continuous) is interrupted by a short action (past simple).', 'was / were + ing = حدث كان جاريًا في لحظة ماضية. وغالبًا مع الماضي البسيط: حدث طويل (مستمر) قاطعه حدث قصير (بسيط).'],
-        ex: [['I was cooking when the phone rang.', 'كنتُ أطبخ عندما رنّ الهاتف.'], ['They were playing football at five.', 'كانوا يلعبون كرة القدم في الخامسة.'], ['It was raining when we left.', 'كانت تمطر عندما غادرنا.']] },
+        ex: [['I was cooking when the phone rang.', 'كنتُ أطبخ عندما رنّ الهاتف.'], ['They were playing soccer at five.', 'كانوا يلعبون كرة القدم في الخامسة.'], ['It was raining when we left.', 'كانت تمطر عندما غادرنا.']] },
       { t: ['when + short action (past simple), while + long action (past continuous).', 'when مع الحدث القصير، وwhile مع الحدث الطويل.'], ex: [['While I was walking, I saw an accident.', 'بينما كنتُ أمشي رأيتُ حادثًا.'], ['I was sleeping when you called.', 'كنتُ نائمًا عندما اتّصلتَ.']], warn: ['✗ I was walk home.   ✓ I was walking home.', 'بعد was / were نضيف ing.'] }
     ], [
       mc('I ___ a book when he arrived.', ['read', 'was reading', 'am reading'], 'was reading'), mc('They ___ TV when the lights went out.', ['were watching', 'watched', 'watching'], 'were watching'), mc('___ she sleeping at ten?', ['Was', 'Were', 'Did'], 'Was'),
@@ -58,15 +58,15 @@
     L('relative', 'B1', '🔗', 'Relative clauses', 'جمل الصلة: who / which / that / where', null, [
       { t: ['who = people, which = things, that = people or things, where = places, whose = possession. They join two sentences.', 'who للأشخاص، which للأشياء، that لكليهما، where للأماكن، whose للملكية. وهي تربط جملتين.'],
         ex: [['The man who lives next door is a doctor.', 'الرجل الذي يسكن بجوارنا طبيب.'], ['This is the book which I told you about.', 'هذا هو الكتاب الذي حدّثتك عنه.'], ['That is the restaurant where we had dinner.', 'ذلك هو المطعم الذي تناولنا فيه العشاء.'], ['I know a girl whose father is a pilot.', 'أعرف بنتًا والدها طيّار.']] },
-      { t: ['In English we do NOT repeat the pronoun: no "him / it" after the relative clause.', 'في الإنجليزية لا نعيد الضمير: لا نقول «الكتاب الذي قرأته هو».'], ex: [['The film that I saw was great.', 'الفيلم الذي شاهدته كان رائعًا.']], warn: ['✗ The book which I read it was long.   ✓ The book which I read was long.', 'لا نكرّر it بعد جملة الصلة.'] }
+      { t: ['In English we do NOT repeat the pronoun: no "him / it" after the relative clause.', 'في الإنجليزية لا نعيد الضمير: لا نقول «الكتاب الذي قرأته هو».'], ex: [['The movie that I saw was great.', 'الفيلم الذي شاهدته كان رائعًا.']], warn: ['✗ The book which I read it was long.   ✓ The book which I read was long.', 'لا نكرّر it بعد جملة الصلة.'] }
     ], [
       mc('The woman ___ teaches me English is kind.', ['who', 'which', 'where'], 'who'), mc('This is the phone ___ I bought.', ['who', 'which', 'whose'], 'which'), mc('That is the school ___ I studied.', ['where', 'who', 'which'], 'where'), mc('I have a friend ___ brother is a footballer.', ['whose', 'who', 'where'], 'whose'),
-      fill('The man ____ called you is here. (who / which)', 'who', 'الرجل الذي اتّصل بك هنا.'), fill('The car ____ is outside is mine. (who / which)', 'which', 'السيارة التي بالخارج لي.'), ord('The book that I read was interesting.', 'الكتاب الذي قرأته كان ممتعًا.'), tf('"The film which I saw it was good" is correct.', false, '', ['Do not repeat it: The film which I saw was good.', 'لا نعيد الضمير it.'])
+      fill('The man ____ called you is here. (who / which)', 'who', 'الرجل الذي اتّصل بك هنا.'), fill('The car ____ is outside is mine. (who / which)', 'which', 'السيارة التي بالخارج لي.'), ord('The book that I read was interesting.', 'الكتاب الذي قرأته كان ممتعًا.'), tf('"The movie which I saw it was good" is correct.', false, '', ['Do not repeat it: The movie which I saw was good.', 'لا نعيد الضمير it.'])
     ]),
 
     L('used-to', 'B1', '🕰️', 'used to', 'كنتُ أفعل: used to', null, [
       { t: ['used to + base verb = past habits or states that are not true now.', 'used to + فعل أصلي = عادات أو حالات في الماضي لم تعد صحيحة الآن.'],
-        ex: [['I used to play football every day.', 'كنتُ ألعب كرة القدم كل يوم (ولم أعد).'], ['She used to live in Amman.', 'كانت تسكن في عمّان (سابقًا).'], ['There used to be a cinema here.', 'كانت هنا سينما.']] },
+        ex: [['I used to play soccer every day.', 'كنتُ ألعب كرة القدم كل يوم (ولم أعد).'], ['She used to live in Amman.', 'كانت تسكن في عمّان (سابقًا).'], ['There used to be a movie theater here.', 'كانت هنا سينما.']] },
       { t: ['Negative: didn\'t use to. Question: Did you use to …? (no -d after did). Do not confuse with be used to + -ing = to be accustomed.', 'النفي: didn\'t use to. والسؤال: Did you use to …؟. ولا تخلطها مع be used to + ing = معتاد على.'],
         ex: [["He didn't use to like fish.", 'لم يكن يحبّ السمك.'], ['Did you use to walk to school?', 'هل كنتَ تمشي إلى المدرسة؟'], ["I'm used to getting up early.", 'اعتدتُ الاستيقاظ مبكرًا.']], warn: ['✗ I use to smoke.   ✓ I used to smoke.', 'في الماضي نقول used to (بـ d).'] }
     ], [
@@ -86,13 +86,13 @@
     ]),
 
     L('gerund-infinitive', 'B1', '🔤', 'Verb + -ing or to + verb', 'الفعل + ing أو to + فعل', null, [
-      { t: ['Some verbs are followed by -ing: enjoy, finish, avoid, mind, suggest, keep, practise. Some are followed by to + verb: want, need, decide, hope, plan, learn, promise.', 'بعض الأفعال تتبعها ing: enjoy, finish, avoid, mind, suggest. وبعضها يتبعه to + فعل: want, need, decide, hope, plan, learn.'],
+      { t: ['Some verbs are followed by -ing: enjoy, finish, avoid, mind, suggest, keep, practice. Some are followed by to + verb: want, need, decide, hope, plan, learn, promise.', 'بعض الأفعال تتبعها ing: enjoy, finish, avoid, mind, suggest. وبعضها يتبعه to + فعل: want, need, decide, hope, plan, learn.'],
         table: mkTable(['+ -ing', '+ to + verb', 'Both'], [['enjoy', 'want', 'like'], ['finish', 'need', 'love'], ['avoid', 'decide', 'start'], ['suggest', 'hope', 'begin'], ['keep', 'plan', 'prefer']]),
         ex: [['I enjoy reading.', 'أستمتع بالقراءة.'], ['She wants to learn English.', 'تريد تعلّم الإنجليزية.'], ['We decided to leave.', 'قرّرنا المغادرة.']] },
       { t: ['After a preposition we always use -ing: interested in learning, good at cooking, before leaving.', 'بعد حرف الجر نستخدم دائمًا ing: interested in learning, good at cooking.'],
         ex: [["I'm interested in learning French.", 'أنا مهتم بتعلّم الفرنسية.'], ['Thank you for helping me.', 'شكرًا لمساعدتك لي.']], warn: ['✗ I am interested to learn.   ✓ I am interested in learning.', 'بعد in نستخدم ing.'] }
     ], [
-      mc('I enjoy ___ football.', ['play', 'playing', 'to play'], 'playing'), mc('She wants ___ a doctor.', ['be', 'being', 'to be'], 'to be'), mc('He finished ___ the report.', ['write', 'writing', 'to write'], 'writing'), mc('We decided ___ early.', ['leaving', 'to leave', 'leave'], 'to leave'),
+      mc('I enjoy ___ soccer.', ['play', 'playing', 'to play'], 'playing'), mc('She wants ___ a doctor.', ['be', 'being', 'to be'], 'to be'), mc('He finished ___ the report.', ['write', 'writing', 'to write'], 'writing'), mc('We decided ___ early.', ['leaving', 'to leave', 'leave'], 'to leave'),
       mc('She is good at ___ .', ['to cook', 'cooking', 'cook'], 'cooking'), fill('They hope ____ (win) the game.', 'to win', 'يأملون الفوز بالمباراة.'), fill('Thank you for ____ (help) me.', 'helping', 'شكرًا لمساعدتك لي.'), ord('I want to learn English.', 'أريد تعلّم الإنجليزية.')
     ]),
 

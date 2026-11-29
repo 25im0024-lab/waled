@@ -101,7 +101,7 @@
         ex: [["I don't like tea.", 'لا أحب الشاي.'], ["He doesn't work on Friday.", 'هو لا يعمل يوم الجمعة.'], ['Do you speak English?', 'هل تتكلم الإنجليزية؟'], ['Does she live here?', 'هل تسكن هنا؟']],
         warn: ["✗ He doesn't works.   ✓ He doesn't work. (after does/doesn't the verb has NO -s)", 'بعد does / doesn\'t نستخدم الفعل بلا s.'] }
     ], [
-      mc('She ___ English every day.', ['study', 'studies', 'studys'], 'studies'), mc('They ___ football on Fridays.', ['play', 'plays', 'playing'], 'play'), mc('He ___ TV in the evening.', ['watch', 'watches', 'watchs'], 'watches'),
+      mc('She ___ English every day.', ['study', 'studies', 'studys'], 'studies'), mc('They ___ soccer on Fridays.', ['play', 'plays', 'playing'], 'play'), mc('He ___ TV in the evening.', ['watch', 'watches', 'watchs'], 'watches'),
       mc('I ___ like coffee.', ["don't", "doesn't", "isn't"], "don't"), mc('___ she live in Cairo?', ['Do', 'Does', 'Is'], 'Does'), fill('My mother ____ (cook) dinner.', 'cooks', 'أمي تطبخ العشاء.'),
       fill('He doesn\'t ____ (like) fish.', 'like', 'هو لا يحب السمك.'), ord('Do you speak English?', 'هل تتكلم الإنجليزية؟'), ord("She doesn't work on Sunday.", 'هي لا تعمل يوم الأحد.')
     ]),
@@ -125,7 +125,7 @@
         warn: ['✗ She cans swim. / She can to swim.   ✓ She can swim.', 'لا s بعد can ولا to بعدها.'] }
     ], [
       mc('She ___ swim very well.', ['can', 'cans', 'can to'], 'can'), mc('I ___ drive. I\'m too young.', ["can't", 'can', 'cannot to'], "can't"), mc('___ you help me, please?', ['Can', 'Do', 'Are'], 'Can'),
-      fill('He can ____ (play) football.', 'play', 'هو يستطيع لعب كرة القدم.'), fill('Birds ____ fly. (can)', 'can', 'الطيور تستطيع الطيران.'), ord('Can you open the door?', 'هل تفتح الباب؟'), ord("I can't speak French.", 'لا أستطيع التكلّم بالفرنسية.'),
+      fill('He can ____ (play) soccer.', 'play', 'هو يستطيع لعب كرة القدم.'), fill('Birds ____ fly. (can)', 'can', 'الطيور تستطيع الطيران.'), ord('Can you open the door?', 'هل تفتح الباب؟'), ord("I can't speak French.", 'لا أستطيع التكلّم بالفرنسية.'),
       tf('"He can swims" is correct.', false, '', ['After can we use the base verb: He can swim.', 'بعد can نستخدم الفعل الأصلي.'])
     ]),
 
@@ -154,11 +154,11 @@
       { t: ['Ask: What time is it? Answer: It\'s … o\'clock / half past … / quarter past … / quarter to … / … past / … to …', 'نسأل: What time is it? ونجيب: It\'s … بإحدى الصيغ: o\'clock، half past (والنصف)، quarter past (والربع)، quarter to (إلا ربعًا).'],
         ex: [["It's three o'clock.", 'الساعة الثالثة تمامًا.'], ["It's half past six.", 'الساعة السادسة والنصف.'], ["It's quarter to nine.", 'الساعة التاسعة إلا ربعًا.']] },
       { t: ['Prepositions of time: at + clock time (at 7:30), on + days and dates (on Monday), in + months, years, seasons and parts of the day (in May, in 2025, in the morning).', 'حروف الجر للزمان: at مع الساعة، on مع الأيام والتواريخ، in مع الشهور والسنوات والفصول وأوقات اليوم.'],
-        ex: [['The class starts at nine.', 'يبدأ الدرس في التاسعة.'], ['I play football on Friday.', 'ألعب كرة القدم يوم الجمعة.'], ['It is hot in summer.', 'الجو حارّ في الصيف.']],
+        ex: [['The class starts at nine.', 'يبدأ الدرس في التاسعة.'], ['I play soccer on Friday.', 'ألعب كرة القدم يوم الجمعة.'], ['It is hot in summer.', 'الجو حارّ في الصيف.']],
         warn: ['at night, but in the morning / in the evening', 'نقول at night لكن in the morning.'] }
     ], [
       mc('We have lunch ___ one o\'clock.', ['at', 'on', 'in'], 'at'), mc('I travel ___ Monday.', ['at', 'on', 'in'], 'on'), mc('She was born ___ 1998.', ['at', 'on', 'in'], 'in'), mc('He studies ___ the morning.', ['at', 'on', 'in'], 'in'),
-      mc('8:30 is ___.', ['half past eight', 'half to eight', 'eight half'], 'half past eight'), mc('3:45 is ___.', ['quarter to four', 'quarter past three', 'three quarter'], 'quarter to four'), fill('The film starts ____ night. (at / in)', 'at', 'يبدأ الفيلم ليلًا.'), ord("It's quarter past five.", 'الساعة الخامسة والربع.')
+      mc('8:30 is ___.', ['half past eight', 'half to eight', 'eight half'], 'half past eight'), mc('3:45 is ___.', ['quarter to four', 'quarter past three', 'three quarter'], 'quarter to four'), fill('The movie starts ____ night. (at / in)', 'at', 'يبدأ الفيلم ليلًا.'), ord("It's quarter past five.", 'الساعة الخامسة والربع.')
     ]),
 
     L('possessive-s', 'A1', '👨‍👩‍👧', "Possessive 's and family", "الملكية 's والعائلة", 'family', [

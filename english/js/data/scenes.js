@@ -130,7 +130,7 @@
         P('M470 410 q10 -34 36 -36 h56 q24 2 34 36z', '#ef4444') + R(458, 404, 150, 28, '#dc2626', 10) + R(494, 382, 44, 22, '#bfe3ff', 3) + R(546, 382, 38, 22, '#bfe3ff', 3) + wheel(494, 436, 15) + wheel(574, 436, 15), [456, 370, 156, 82]),
       O('crosswalk', 'crosswalk', 'ممرّ مشاة', 'Cross at the crosswalk.', 'اعبر من ممرّ المشاة.',
         [...Array(7)].map((_, i) => R(352 + i * 14, 349, 8, 148, '#f9fafb', 1)).join(''), [348, 346, 106, 154]),
-      O('person', 'person', 'شخص', 'A person waits on the pavement.', 'شخص ينتظر على الرصيف.', person(494, 238, '#be185d', '#7c2d12', '#e8b88a', .55), [462, 208, 62, 100])
+      O('person', 'person', 'شخص', 'A person waits on the sidewalk.', 'شخص ينتظر على الرصيف.', person(494, 238, '#be185d', '#7c2d12', '#e8b88a', .55), [462, 208, 62, 100])
     ]
   };
 
@@ -166,7 +166,7 @@
     ]
   };
 
-  // Label positions for the "Show names" overlay where the default (box centre) would collide
+  // Label positions for the "Show names" overlay where the default (box center) would collide
   const LAB = {
     living: { rug: [270, 454], table: [428, 438] },
     classroom: { board: [325, 205], clock: [535, 140], map: [640, 152], student: [300, 238], book: [262, 322], pencil: [348, 322], desk: [295, 428] },

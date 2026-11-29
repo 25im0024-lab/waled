@@ -38,7 +38,7 @@
   /* silent letters: [word, silent letter, Arabic hint] */
   const silent = [['knife', 'k', 'السكين'], ['write', 'w', 'يكتب'], ['listen', 't', 'يستمع'], ['hour', 'h', 'ساعة'], ['honest', 'h', 'أمين'], ['island', 's', 'جزيرة'], ['climb', 'b', 'يتسلّق'], ['know', 'k', 'يعرف'], ['Wednesday', 'd', 'الأربعاء'], ['comb', 'b', 'مشط']];
 
-  /* read-aloud sentences that practise the sounds above */
+  /* read-aloud sentences that practice the sounds above */
   const sentences = {
     A1: ['The big black bag is on the bed.', 'I have five very good friends.', 'Please give me three cups of tea.', 'My brother is a doctor.', 'I like to sing in the morning.'],
     A2: ['Thank you for the lovely present.', 'We visited the park on Friday.', 'The weather is better than yesterday.', 'I will bring a little rice and some fresh fruit.', 'They were working in the garden.'],

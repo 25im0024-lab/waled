@@ -13,14 +13,14 @@
     ], { "shopping list": "قائمة تسوّق", cashier: "أمين الصندوق" }, [
       mc("When does Mona go to the supermarket?", ["On Thursday", "On Friday", "On Sunday"], "On Thursday", "متى تذهب منى إلى السوبرماركت؟"), mc("Which fruit is expensive?", ["Bananas", "Grapes", "Milk"], "Grapes", "أي فاكهة غالية؟"),
       tf("She buys bread and rice.", false, "تشتري الخبز والأرز."), fill("She pays at the ____.", ["cashier"], "تدفع عند …")]),
-    X("neighbour", "A1", "🏠", ["My new neighbour", "جاري الجديد"], [
-      ["I have a new neighbour.", "عندي جار جديد."], ["His name is Ali.", "اسمه علي."], ["He is thirty years old and he is a teacher.", "عمره ثلاثون عامًا وهو معلّم."], ["He lives with his wife and two children.", "يسكن مع زوجته وطفليه."],
+    X("neighbor", "A1", "🏠", ["My new neighbor", "جاري الجديد"], [
+      ["I have a new neighbor.", "عندي جار جديد."], ["His name is Ali.", "اسمه علي."], ["He is thirty years old and he is a teacher.", "عمره ثلاثون عامًا وهو معلّم."], ["He lives with his wife and two children.", "يسكن مع زوجته وطفليه."],
       ["They have a small dog.", "عندهم كلب صغير."], ["Yesterday I said hello to him.", "أمس سلّمتُ عليه."], ["He is very friendly.", "هو ودود جدًا."], ["Today we are having tea together.", "اليوم نشرب الشاي معًا."]
-    ], { neighbour: "جار", friendly: "ودود" }, [
+    ], { neighbor: "جار", friendly: "ودود" }, [
       mc("What is Ali's job?", ["Teacher", "Doctor", "Driver"], "Teacher", "ما عمل علي؟"), mc("How many children does he have?", ["One", "Two", "Three"], "Two", "كم طفلًا عنده؟"),
       tf("Ali has a cat.", false, "عند علي قطة."), fill("Today they are having ____ together.", ["tea"], "اليوم يشربون … معًا.")]),
     X("eid", "A2", "🌙", ["Eid in my family", "العيد في عائلتي"], [
-      ["Eid is my favourite holiday.", "العيد هو إجازتي المفضلة."], ["On the first day, we wake up early and go to the mosque with my father.", "في اليوم الأول نستيقظ مبكرًا ونذهب إلى المسجد مع أبي."], ["After that, we visit my grandparents.", "بعد ذلك نزور جدّيّ."],
+      ["Eid is my favorite holiday.", "العيد هو إجازتي المفضلة."], ["On the first day, we wake up early and go to the mosque with my father.", "في اليوم الأول نستيقظ مبكرًا ونذهب إلى المسجد مع أبي."], ["After that, we visit my grandparents.", "بعد ذلك نزور جدّيّ."],
       ["My grandmother makes delicious sweets, and the children get small gifts.", "تصنع جدتي حلويات لذيذة ويحصل الأطفال على هدايا صغيرة."], ["Then we visit our uncles and aunts, and we drink Arabic coffee with dates.", "ثم نزور أعمامنا وعماتنا ونشرب القهوة العربية مع التمر."],
       ["In the evening, we have a big family dinner.", "وفي المساء نتناول عشاءً عائليًا كبيرًا."], ["I like Eid because everyone is together and happy.", "أحب العيد لأن الجميع مجتمعون وسعداء."]
     ], { sweets: "حلويات", uncles: "أعمام / أخوال", aunts: "عمات / خالات" }, [
