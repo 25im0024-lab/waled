@@ -32,7 +32,7 @@ const STUBS = () => {
 
   console.log('Shell');
   const tabs = await page.$$eval('#nav button', b => b.map(x => x.dataset.t));
-  ok(['home', 'words', 'scenes', 'grammar', 'reading', 'listening', 'writing', 'speaking', 'work', 'retail', 'sounds', 'expressions', 'notebook', 'progress'].every(t => tabs.includes(t)), 'all 14 tabs present: ' + tabs.join(','));
+  ok(['home', 'words', 'scenes', 'grammar', 'reading', 'listening', 'writing', 'speaking', 'work', 'retail', 'start', 'path', 'sounds', 'expressions', 'notebook', 'progress'].every(t => tabs.includes(t)), 'all 16 tabs present: ' + tabs.join(','));
   ok(!tabs.includes('placement'), 'placement tab is hidden from the nav');
   for (const t of tabs) { await go(t); const h = await html('#view'); ok(h.length > 200, `tab "${t}" renders`); ok(await noOverflow(), `tab "${t}" has no horizontal overflow at 420px`); }
 
@@ -191,6 +191,24 @@ const STUBS = () => {
   await click('[data-t="rt-clothes"]'); await page.waitForSelector('[data-show]'); ok(true, 'retail flashcards open');
   for (const sc of ['boutique', 'shoestore']) { await go('retail'); await click(`[data-extra="${sc === 'boutique' ? 3 : 4}"]`); await page.waitForSelector('svg .obj'); ok(await page.$$eval('svg .obj', n => n.length) >= 10, `${sc} scene opens with 10+ tappable objects`); }
   await go('retail'); await click('[data-id="shoes"]'); await click('[data-tab="phrases"]'); ok(await page.$$eval('.ex-item', n => n.length) >= 14, 'retail unit lists 14 phrases');
+
+  console.log('Start here + Learning path');
+  await go('start'); await page.waitForSelector('#view [data-k]');
+  await click('[data-k="alpha"]'); await page.waitForSelector('.letters .letter');
+  ok(await page.$$eval('.letters .letter', l => l.length) === 26, 'alphabet shows 26 letters');
+  await page.evaluate(() => { window.__spoken.length = 0; document.querySelector('.letter[data-i="1"]').click(); });
+  ok(await page.evaluate(() => window.__spoken.length > 0 && /bee/.test(window.__spoken[0])), 'tapping a letter says its name');
+  await click('[data-q="listen"]'); await page.waitForSelector('.qbox .opt'); ok(await page.$$eval('.qbox .opt', o => o.length === 4), 'letter listening quiz runs');
+  await go('start'); await click('[data-k="name"]'); await page.fill('#nm', 'Ahmed'); await page.evaluate(() => window.__spoken.length = 0); await click('[data-go]'); await page.waitForTimeout(300);
+  ok(await page.$$eval('#sp .letter', l => l.length) === 5, 'spell-your-name shows 5 letters for "Ahmed"');
+  await go('start'); await click('[data-k="words"]'); await click('[data-q="read"]'); await page.waitForSelector('.qbox .opt'); ok(true, 'first-words quiz runs');
+  await go('start'); await click('[data-k="numbers"]'); await click('[data-q="listen"]'); await page.waitForSelector('.qbox .opt'); ok(true, 'numbers listening quiz runs');
+  await go('path'); await page.waitForSelector('ol.path li');
+  const pathInfo = await page.evaluate(() => { const n = {}; for (const l of ['A0', 'A1', 'A2', 'B1']) n[l] = EL.mod.path.steps(l).length; const a1 = EL.mod.path.steps('A1'); return { n, nextTitle: EL.mod.path.next('A1').title[0], expectedA1: EL.mod.words.topics.filter(t => t.level === 'A1' && !/^(rt-|expr-)/.test(t.id) && t.id !== 'mine').length + EL.mod.grammar.lessons.filter(x => x.level === 'A1').length + EL.mod.reading.texts.filter(x => x.level === 'A1').length + EL.mod.listening.dialogues.filter(x => x.level === 'A1').length + EL.mod.writing.tasks.filter(x => x.level === 'A1').length + EL.mod.speaking.tasks.filter(x => x.level === 'A1').length, a1len: a1.length }; });
+  ok(pathInfo.n.A0 === 5 && pathInfo.a1len === pathInfo.expectedA1 && pathInfo.n.A2 > 25 && pathInfo.n.B1 > 25, 'learning path covers all content per level: ' + JSON.stringify(pathInfo.n));
+  await click('[data-lv="A1"]'); await click('[data-go]'); await page.waitForTimeout(150);
+  ok(await page.evaluate(() => EL.currentId) !== 'path', 'the "continue" button opens the next step');
+  await go('home'); ok((await html('#view')).includes('المسار'), 'Home Today card shows the path step');
 
   console.log('Sounds');
   await go('sounds'); await click('[data-id="th"]'); await page.waitForSelector('svg');

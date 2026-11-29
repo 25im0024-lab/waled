@@ -7,11 +7,11 @@
 
   window.EL.data.retail.units.push(
     U("selling", "B1", "🤝", ["Recommending and selling", "التوصية والبيع"], ["Understand what the customer needs and suggest products without pressure.", "افهم حاجة الزبون واقترح المنتجات دون ضغط."], [
-      P("Are you shopping for a special occasion?", "هل تتسوّقين لمناسبة خاصة؟"), P("What kind of style do you usually like?", "ما نوع التصميم الذي تفضّلينه عادةً؟"), P("Do you have a budget in mind?", "هل لديك ميزانية محدّدة؟", "Ask politely; do not push."),
+      P("Are you shopping for a special occasion?", "هل تتسوّق لمناسبة خاصة؟"), P("What kind of style do you usually like?", "ما نوع التصميم الذي تفضّله عادةً؟"), P("Do you have a budget in mind?", "هل لديك ميزانية محدّدة؟", "Ask politely; do not push."),
       P("This would look great on you.", "سيبدو هذا رائعًا عليك."), P("May I suggest a belt to go with it?", "هل أقترح عليك حزامًا ينسجم معه؟"), P("These two pieces go very well together.", "هاتان القطعتان تنسجمان جدًا."),
       P("This is one of our best sellers.", "هذه من أكثر منتجاتنا مبيعًا."), P("It's a limited edition, so we only have a few left.", "إنها إصدار محدود ولم يبق منها إلا القليل."), P("It's a little more expensive, but the quality lasts much longer.", "سعرها أعلى قليلًا لكن جودتها تدوم أطول بكثير."),
-      P("If you buy two, you get the third one free.", "إن اشتريتَ قطعتين فالثالثة مجانًا."), P("I can show you something similar at a lower price.", "أستطيع أن أُريك شيئًا مشابهًا بسعر أقل."), P("Would you like me to wrap it as a gift?", "هل تودّين أن أغلّفه كهدية؟"),
-      P("It's perfect for Eid, weddings and graduation parties.", "إنه مثالي للعيد وحفلات الزفاف وحفلات التخرّج."), P("You don't have to decide now. I can hold it for you until tomorrow.", "لا يلزمك أن تقرّري الآن. أستطيع حجزه لك حتى الغد.")
+      P("If you buy two, you get the third one free.", "إن اشتريتَ قطعتين فالثالثة مجانًا."), P("I can show you something similar at a lower price.", "أستطيع أن أُريك شيئًا مشابهًا بسعر أقل."), P("Would you like me to wrap it as a gift?", "هل تودّ أن أغلّفه كهدية؟"),
+      P("It's perfect for Eid, weddings and graduation parties.", "إنه مثالي للعيد وحفلات الزفاف وحفلات التخرّج."), P("You don't have to decide now. I can hold it for you until tomorrow.", "لا يلزمك أن تقرّر الآن. أستطيع حجزه لك حتى الغد.")
     ], { A: F("Layla", "👩‍💼"), B: F("Customer", "👩") }, [
       ["A", "Are you shopping for a special occasion today?", "هل تتسوّقين لمناسبة خاصة اليوم؟"], ["B", "Yes, my sister is graduating next week, and I want to buy her a present.", "نعم، أختي ستتخرّج الأسبوع القادم وأريد أن أشتري لها هدية."],
       ["A", "Congratulations to her. What does she like? Does she prefer practical gifts or something more special?", "مبروك لها. ماذا تحب؟ هل تفضّل الهدايا العملية أم شيئًا مميزًا أكثر؟"], ["B", "She loves handbags, but I don't want to spend too much. My budget is about thirty dinars.", "تحب الحقائب، لكنني لا أريد أن أنفق كثيرًا. ميزانيتي نحو ثلاثين دينارًا."],

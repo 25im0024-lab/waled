@@ -9,13 +9,13 @@
 
   const units = [
     U("welcome", "A2", "🛍️", ["Welcoming customers", "الترحيب بالزبائن"], ["Greet customers warmly and offer help without pressure.", "رحّب بالزبائن بدفء وعرض المساعدة دون إلحاح."], [
-      P("Good morning, and welcome to our store.", "صباح الخير، ومرحبًا بكم في متجرنا."), P("How can I help you today?", "كيف أستطيع مساعدتك اليوم؟"), P("Are you looking for anything in particular?", "هل تبحثين عن شيء محدّد؟", "Use this when a customer has just walked in."),
-      P("Feel free to look around.", "تفضّل بالتجوّل كما تشاء."), P("Please let me know if you need any help.", "أخبرني من فضلك إن احتجتَ إلى أي مساعدة."), P("Is this a gift or is it for you?", "هل هذه هدية أم لكِ؟"),
+      P("Good morning, and welcome to our store.", "صباح الخير، ومرحبًا بكم في متجرنا."), P("How can I help you today?", "كيف أستطيع مساعدتك اليوم؟"), P("Are you looking for anything in particular?", "هل تبحث عن شيء محدّد؟", "Use this when a customer has just walked in."),
+      P("Feel free to look around.", "تفضّل بالتجوّل كما تشاء."), P("Please let me know if you need any help.", "أخبرني من فضلك إن احتجتَ إلى أي مساعدة."), P("Is this a gift or is it for you?", "هل هذه هدية أم لاستخدامك الشخصي؟"),
       P("We have a new collection that just arrived.", "وصلتنا للتو مجموعة جديدة."), P("The men's section is on the first floor.", "قسم الرجال في الطابق الأول."), P("The fitting rooms are at the back of the store.", "غرف القياس في آخر المتجر."),
-      P("Would you like me to show you our best sellers?", "هل تودّين أن أُريكِ المنتجات الأكثر مبيعًا؟"), P("Take your time. I'll be right here.", "خذي وقتك. سأكون هنا."), P("Is anyone helping you at the moment?", "هل يساعدك أحد الآن؟", "Polite way to check before you approach."),
+      P("Would you like me to show you our best sellers?", "هل تودّ أن أُريك المنتجات الأكثر مبيعًا؟"), P("Take your time. I'll be right here.", "خذ وقتك. سأكون هنا."), P("Is anyone helping you at the moment?", "هل يساعدك أحد الآن؟", "Polite way to check before you approach."),
       P("Thank you for visiting us. Have a nice day.", "شكرًا لزيارتكم. أتمنى لكم يومًا سعيدًا."), P("Please come again.", "نرجو أن نراكم مرة أخرى.")
     ], { A: F("Layla", "👩‍💼"), B: F("Sara", "👩") }, [
-      ["A", "Good evening, and welcome. How can I help you today?", "مساء الخير ومرحبًا بك. كيف أستطيع مساعدتك اليوم؟"], ["B", "Hello. I'm just looking for now, thank you.", "مرحبًا. أنا أتفرّج فقط الآن، شكرًا لك."],
+      ["A", "Good evening, and welcome. How can I help you today?", "مساء الخير ومرحبًا بك. كيف أستطيع مساعدتك اليوم؟"], ["B", "Hello. I'm just looking at the moment, thank you.", "مرحبًا. أنا أتفرّج فقط الآن، شكرًا لك."],
       ["A", "Of course. Please take your time. If you need any help, just let me know.", "بالطبع. خذي وقتك. وإن احتجتِ إلى مساعدة فأخبريني فقط."], ["B", "Actually, I'm looking for a dress for my cousin's wedding. Do you have anything formal?", "في الحقيقة أبحث عن فستان لحفل زفاف ابنة عمي. هل عندكم شيء رسمي؟"],
       ["A", "Yes, we have a new evening collection that arrived this week. It's over there, next to the mirror.", "نعم، عندنا مجموعة سهرة جديدة وصلت هذا الأسبوع. إنها هناك بجانب المرآة."], ["B", "Great. Do you have these in other colours?", "ممتاز. هل توجد هذه بألوان أخرى؟"],
       ["A", "Most of them come in black, navy and green. Which colour do you prefer?", "معظمها يأتي بالأسود والكحلي والأخضر. أي لون تفضّلين؟"], ["B", "I think navy would suit me. Can I try this one?", "أظن أن الكحلي يناسبني. هل أستطيع تجربة هذا؟"],
@@ -51,9 +51,9 @@
     ], { role: ["a customer choosing a shirt", "a sales assistant describing colours, patterns and fabrics"], goal: "describe three features of an item and suggest a matching product" }),
 
     U("sizes-fitting", "A2", "📏", ["Sizes and the fitting room", "المقاسات وغرفة القياس"], ["Find the right size, deal with out-of-stock items and help in the fitting room.", "جد المقاس المناسب وتعامل مع نفاد القطع وساعد في غرفة القياس."], [
-      P("What size do you usually wear?", "ما مقاسك المعتاد؟"), P("Are you a small, medium or large?", "هل مقاسك صغير أم متوسط أم كبير؟"), P("Would you like to try it on?", "هل تودّين تجربته؟"),
+      P("What size do you usually wear?", "ما مقاسك المعتاد؟"), P("Are you a small, medium or large?", "هل مقاسك صغير أم متوسط أم كبير؟"), P("Would you like to try it on?", "هل تودّ تجربته؟"),
       P("The fitting rooms are over there. You can take up to five items.", "غرف القياس هناك. يمكنك أخذ حتى خمس قطع."), P("How does it fit?", "كيف هو من ناحية المقاس؟"), P("Is it too tight or too loose?", "هل هو ضيق جدًا أم واسع جدًا؟"),
-      P("It's a little short on you. Would you like a longer one?", "إنه قصير قليلًا عليك. هل تريدين أطول؟"), P("Let me check the stockroom for your size.", "دعيني أتحقق من المخزن عن مقاسك."), P("I'm sorry, we're out of stock in medium.", "للأسف نفد المقاس المتوسط."),
+      P("It's a little short on you. Would you like a longer one?", "إنه قصير قليلًا عليك. هل تريد أطول؟"), P("Let me check the stockroom for your size.", "دعني أتحقق من المخزن عن مقاسك."), P("I'm sorry, we're out of stock in medium.", "للأسف نفد المقاس المتوسط."),
       P("We only have a large left in this colour.", "بقي لدينا المقاس الكبير فقط بهذا اللون."), P("We can order it for you, and it will arrive in three days.", "نستطيع طلبه لك وسيصل خلال ثلاثة أيام."), P("I can check whether another branch has it.", "أستطيع أن أتحقق إن كان لدى فرع آخر."),
       P("Do you have this in a bigger size?", "هل عندكم مقاس أكبر من هذا؟", "Customer question."), P("It runs small, so I'd suggest going one size up.", "مقاسه أصغر من المعتاد، لذلك أنصح بمقاس أكبر.")
     ], { A: F("Hessa", "👩‍💼"), B: F("Customer", "👩") }, [
@@ -74,7 +74,7 @@
     U("shoes", "A2", "👟", ["Shoes", "الأحذية"], ["Help customers choose comfortable shoes in the right size.", "ساعد الزبائن على اختيار أحذية مريحة بالمقاس الصحيح."], [
       P("What size shoes do you take?", "ما مقاس حذائك؟"), P("Let me measure your foot.", "دعني أقيس قدمك."), P("Are they too tight or too loose?", "هل هما ضيّقان أم واسعان؟"),
       P("Do they feel comfortable when you walk?", "هل تشعر بالراحة عند المشي؟"), P("Please walk around a little.", "تمشَّ قليلًا من فضلك."), P("Would you like to try the other shoe, too?", "هل تودّ تجربة الفردة الأخرى أيضًا؟"),
-      P("These trainers are very light and good for walking.", "هذا الحذاء الرياضي خفيف جدًا ومناسب للمشي."), P("These sandals come in black and brown.", "هذه الصنادل تأتي بالأسود والبني."), P("These high heels are five centimetres.", "هذه الكعوب العالية بارتفاع خمسة سنتيمترات."),
+      P("These trainers are very light and good for walking.", "هذا الحذاء الرياضي خفيف جدًا ومناسب للمشي."), P("These sandals come in black and brown.", "هذه الصنادل تأتي بالأسود والبني."), P("The heel on these shoes is five centimetres high.", "ارتفاع الكعب في هذا الحذاء خمسة سنتيمترات."),
       P("These boots are waterproof.", "هذه الجزمة مقاومة للماء."), P("They have a wider fit, so they're good for wide feet.", "قصّتها أوسع، لذلك تناسب القدم العريضة."), P("The sizes are European sizes. I can convert them for you.", "المقاسات أوروبية. أستطيع تحويلها لك."),
       P("These are on sale at 30% off.", "هذه عليها خصم 30%."), P("Would you like some shoe polish or insoles with them?", "هل تودّ معها ملمّع أحذية أو نعالًا داخلية؟")
     ], { A: M("Khaled", "🧑‍💼"), B: M("Customer", "🧔") }, [

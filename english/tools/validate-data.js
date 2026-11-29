@@ -144,6 +144,14 @@ d.speaking.tasks.forEach(t => {
 });
 LEVELS.forEach(l => { if (d.speaking.tasks.filter(t => t.level === l).length < 3) err('speaking', 'needs >=3 tasks at ' + l); if (!d.cando[l] || d.cando[l].length < 6) err('cando ' + l, 'needs >=6 statements'); (d.cando[l] || []).forEach((c, i) => { enOk(c[1], 'cando ' + l + i); arOk(c[2], 'cando ' + l + i); }); });
 
+/* ---- start here ---- */
+const st = d.start;
+if (st.alphabet.length !== 26 || st.alphabet.some((r, i) => r[0] !== String.fromCharCode(65 + i))) err('start', 'alphabet must be A–Z in order');
+st.alphabet.forEach(r => { if (!r[3].toLowerCase().includes(r[0].toLowerCase()) && r[0] !== 'X') err('start:' + r[0], 'example word should contain the letter'); arOk(r[2], 'start:' + r[0]); arOk(r[5], 'start:' + r[0]); if (!r[4]) err('start:' + r[0], 'missing emoji'); });
+uniq(st.numbers, n => n[0], 'start numbers'); st.numbers.forEach(n => arOk(n[2], 'start:num' + n[0]));
+st.phrases.forEach(p => { enOk(p[0], 'start phrase'); arOk(p[1], 'start phrase ' + p[0]); });
+uniq(st.cvc, w => w[0], 'start words'); st.cvc.forEach(w => { if (!/^[a-z]{3}$/.test(w[0])) err('start:' + w[0], 'first words must have 3 letters'); arOk(w[1], 'start:' + w[0]); });
+
 /* ---- summary ---- */
 console.log(`topics ${d.vocab.topics.length} · words ${nWords} · scenes ${d.scenes.length} · grammar ${d.grammar.lessons.length} · reading ${d.reading.texts.length} · dialogues ${d.listening.dialogues.length} · writing ${d.writing.tasks.length} · work ${d.work.units.length} · retail ${d.retail.units.length} (+${d.retail.interview.length} interview Q) · expressions ${d.expressions.idioms.length + d.expressions.phrasal.length + d.expressions.colloc.length} · speaking ${d.speaking.tasks.length} · placement ${d.placement.items.length}`);
 warns.slice(0, 15).forEach(w => console.log('warn  ' + w));

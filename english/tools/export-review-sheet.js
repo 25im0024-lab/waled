@@ -26,6 +26,16 @@ d.work.units.forEach(u => {
   u.sim.forEach((s, i) => { add('work-sim-prompt', `${u.id}/s${i}`, s.say[0], s.say[1]); s.opts.forEach(o => add('work-sim-feedback', `${u.id}/s${i}`, o[2], o[3])); });
   if (u.email) u.email.body.forEach(l => add('work-email', u.id, l[0], l[1]));
 });
+d.retail.units.forEach(u => {
+  add('retail-title', u.id, u.title[0], u.title[1]); add('retail-desc', u.id, u.desc[0], u.desc[1]);
+  u.phrases.forEach(p => add('retail-phrase', u.id, p[0], p[1])); u.dialogue.lines.forEach((l, i) => add('retail-dialogue', `${u.id}/l${i}`, l[1], l[2]));
+  u.sim.forEach((x, i) => { add('retail-sim-prompt', `${u.id}/s${i}`, x.say[0], x.say[1]); x.opts.forEach(o => add('retail-sim-feedback', `${u.id}/s${i}`, o[2], o[3])); });
+  if (u.email) u.email.body.forEach(l => add('retail-email', u.id, l[0], l[1]));
+});
+d.retail.interview.forEach((q, i) => { add('interview-question', 'q' + i, q.q[0], q.q[1]); add('interview-a2', 'q' + i, q.a2[0], q.a2[1]); add('interview-b1', 'q' + i, q.b1[0], q.b1[1]); add('interview-tip', 'q' + i, q.tip[0], q.tip[1]); add('interview-frame', 'q' + i, q.frame[0], q.frame[1]); });
+d.retail.sizes.words.forEach(w => add('size-word', w[0], w[0], w[1]));
+d.start.alphabet.forEach(r => { add('start-letter-word', r[0], r[3], r[5]); }); d.start.numbers.forEach(n => add('start-number', String(n[0]), n[1], n[2])); d.start.phrases.forEach(p => add('start-phrase', p[0], p[0], p[1])); d.start.cvc.forEach(w => add('start-word', w[0], w[0], w[1]));
+d.start.alphaTips.forEach(t => add('start-tip', t[0], t[1], t[2])); d.start.numberTips.forEach(t => add('start-tip', t[0], t[1], t[2]));
 ['idioms', 'phrasal', 'colloc'].forEach(k => d.expressions[k].forEach(r => { add('expression', k, r[0], r[1]); add('expression-example', k + '/' + r[0], r[3], r[4]); }));
 d.sounds.cards.forEach(c => { add('sound-title', c.id, c.en, c.ar); add('sound-note', c.id, c.note[0], c.note[1]); });
 d.sounds.silent.forEach(s => add('silent-letter', s[0], s[0], s[2]));

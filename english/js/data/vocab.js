@@ -177,7 +177,7 @@
     T("money", "B1", "🏦", "Money and banking", "المال والبنوك", [
       ["account", "حساب", "🏦", "I opened a bank account.", "فتحتُ حسابًا مصرفيًا."], ["loan", "قرض", "🏦", "He took a loan to buy a house.", "أخذ قرضًا ليشتري بيتًا."],
       ["interest", "فائدة", "📈", "The interest rate is low.", "سعر الفائدة منخفض."], ["budget", "ميزانية", "📊", "We need a monthly budget.", "نحتاج ميزانية شهرية."],
-      ["savings", "مدّخرات", "🐖", "I put money in my savings.", "أضع المال في مدّخراتي."], ["credit card", "بطاقة ائتمان", "💳", "Do you accept credit cards?", "هل تقبلون بطاقات الائتمان؟"],
+      ["savings", "مدّخرات", "🐖", "I put some money into my savings every month.", "أضع مبلغًا في مدّخراتي كل شهر."], ["credit card", "بطاقة ائتمان", "💳", "Do you accept credit cards?", "هل تقبلون بطاقات الائتمان؟"],
       ["bill", "فاتورة", "🧾", "I pay the electricity bill.", "أدفع فاتورة الكهرباء."], ["income", "دخل", "💵", "Her income is low.", "دخلها منخفض."],
       ["expense", "مصروف", "💸", "Rent is my biggest expense.", "الإيجار أكبر مصروفاتي."], ["debt", "دَين", "📉", "He is paying off his debt.", "هو يسدّد دَينه."]]),
     T("society", "B1", "🏛️", "News and society", "الأخبار والمجتمع", [

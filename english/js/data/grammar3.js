@@ -37,7 +37,7 @@
 
     L('second-conditional', 'B1', '💭', 'Second conditional (imaginary)', 'الشرط الثاني (افتراضي)', null, [
       { t: ['If + past simple, would + base verb. We use it for unreal or unlikely situations in the present or future.', 'If + ماضٍ بسيط، would + فعل أصلي. للمواقف المتخيّلة أو غير المحتملة.'],
-        ex: [['If I had a million dollars, I would travel the world.', 'لو كان معي مليون دولار لسافرتُ حول العالم.'], ['If she knew the answer, she would tell us.', 'لو عرفت الإجابة لأخبرتنا.'], ["I wouldn't do that if I were you.", 'لم أكن لأفعل ذلك لو كنتُ مكانك.']] },
+        ex: [['If I had a million dollars, I would travel the world.', 'لو كان معي مليون دولار لسافرتُ حول العالم.'], ['If she knew the answer, she would tell us.', 'لو عرفت الإجابة لأخبرتنا.'], ["I wouldn't do that if I were you.", 'لن أفعل ذلك لو كنتُ مكانك.']] },
       { t: ['After if we can use were for all persons: If I were you … (advice). The past form here does not mean past time!', 'بعد if نستخدم were مع كل الضمائر: If I were you … (نصيحة). والماضي هنا لا يعني زمنًا ماضيًا!'],
         ex: [['If I were you, I would study more.', 'لو كنتُ مكانك لدرستُ أكثر.'], ['What would you do if you lost your job?', 'ماذا ستفعل لو فقدتَ وظيفتك؟']], warn: ['✗ If I would have time, I would come.   ✓ If I had time, I would come.', 'لا would داخل جملة if.'] }
     ], [

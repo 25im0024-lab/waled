@@ -72,7 +72,7 @@
     L('this-that', 'A1', '👉', 'this / that / these / those', 'أسماء الإشارة', null, [
       { t: ['Use this / these for things near you. Use that / those for things far from you. this and that are singular; these and those are plural.', 'this / these للقريب، وthat / those للبعيد. this و that للمفرد؛ these و those للجمع.'],
         table: mkTable(['', 'Near', 'Far'], [['Singular', 'this', 'that'], ['Plural', 'these', 'those']]),
-        ex: [['This is my book.', 'هذا كتابي.'], ['That is a mosque.', 'ذاك مسجد.'], ['These are my shoes.', 'هذه حذائي.'], ['Those are birds.', 'تلك طيور.']] },
+        ex: [['This is my book.', 'هذا كتابي.'], ['That is a mosque.', 'ذاك مسجد.'], ['These are my shoes.', 'هذه أحذيتي.'], ['Those are birds.', 'تلك طيور.']] },
       { t: ['After this / that we use is. After these / those we use are.', 'بعد this / that نستخدم is، وبعد these / those نستخدم are.'], ex: [['What is this?', 'ما هذا؟'], ['Who are those men?', 'من أولئك الرجال؟']] }
     ], [
       mc('(near, one book) ___ is my book.', ['This', 'These', 'That'], 'This'), mc('(far, two cars) ___ are fast cars.', ['Those', 'That', 'This'], 'Those'), mc('(near, two bags) ___ are my bags.', ['These', 'This', 'Those'], 'These'),
@@ -146,7 +146,7 @@
         warn: ['✗ Where you live?   ✓ Where do you live?', 'لا ننسى الفعل المساعد do / does.'] }
     ], [
       mc('___ is your teacher? Mr. Khalid.', ['Who', 'What', 'Where'], 'Who'), mc('___ do you live? In Jeddah.', ['Where', 'When', 'Why'], 'Where'), mc('___ is the exam? On Monday.', ['When', 'How', 'Who'], 'When'),
-      mc('___ are you tired? Because I worked all night.', ['Why', 'What', 'Who'], 'Why'), mc('___ is this bag? Ten dollars.', ['How much', 'How many', 'What'], 'How much'), mc('___ brothers have you got? Two.', ['How many', 'How much', 'Which'], 'How many'),
+      mc('___ are you tired? Because I worked all night.', ['Why', 'What', 'Who'], 'Why'), mc('___ is this bag? Ten dinars.', ['How much', 'How many', 'What'], 'How much'), mc('___ brothers have you got? Two.', ['How many', 'How much', 'Which'], 'How many'),
       ord('Where do you work?', 'أين تعمل؟'), ord('What is your name?', 'ما اسمك؟')
     ]),
 

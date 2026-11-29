@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
-const ORDER = ['vocab', 'vocab2', 'scenes', 'common', 'grammar', 'grammar2', 'grammar3', 'grammar-bank', 'reading', 'reading2', 'listening', 'listening2', 'writing', 'work', 'retail', 'retail2', 'retail-interview', 'retail-words', 'scenes-retail', 'sounds', 'expressions', 'placement', 'cando', 'speaking'];
+const ORDER = ['vocab', 'vocab2', 'vocab3', 'scenes', 'common', 'grammar', 'grammar2', 'grammar3', 'grammar-bank', 'reading', 'reading2', 'reading3', 'listening', 'listening2', 'listening3', 'writing', 'work', 'retail', 'retail2', 'retail-interview', 'retail-words', 'scenes-retail', 'sounds', 'expressions', 'placement', 'cando', 'speaking', 'start'];
 module.exports = function load() {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const EL = { data: {}, mod: {}, esc, $: () => null, $$: () => [], shuffle: a => a.slice(), pick: a => a[0] };
