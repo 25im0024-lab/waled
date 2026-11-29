@@ -43,6 +43,7 @@ d.speaking.tasks.forEach(t => { add('speaking-title', t.id, t.title[0], t.title[
 d.speaking.checks.forEach((c, i) => add('speaking-check', 'c' + i, c[0], c[1]));
 d.placement.items.forEach((q, i) => add('placement', 'q' + i, q.q, q.ar));
 Object.entries(d.cando).forEach(([lv, list]) => list.forEach((c, i) => add('can-do', lv + i, c[1], c[2])));
+d.upgrade.items.forEach(i => { add('upgrade-simple', i.id, i.simple[0], i.simple[1]); i.up.forEach(u => { add('upgrade-' + u[2], i.id, u[0], u[1]); if (u[4]) add('upgrade-example', i.id, u[4], u[5]); }); });
 
 const esc = v => '"' + String(v).replace(/"/g, '""') + '"';
 const out = path.join(__dirname, '..', 'review'); fs.mkdirSync(out, { recursive: true });
