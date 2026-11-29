@@ -160,7 +160,8 @@ upg.items.forEach(i => {
   const w = 'upgrade:' + i.id;
   if (!UCATS.includes(i.cat)) err(w, 'unknown category ' + i.cat);
   enOk(i.simple[0], w); arOk(i.simple[1], w);
-  if (!allPhrases.has(i.simple[0])) warns.push(w + ': simple sentence is not one of the unit phrases — "' + i.simple[0] + '"');
+  if (['welcome', 'retail', 'phone', 'interview'].includes(i.cat) && !allPhrases.has(i.simple[0])) warns.push(w + ': simple sentence is not one of the unit phrases — "' + i.simple[0] + '"');
+  if (i.link && !['idioms', 'phrasal', 'colloc'].some(k => d.expressions[k].some(r => r[0] === i.link))) err(w, 'link not found in Expressions: ' + i.link);
   if (!i.up.length) err(w, 'no upgrades');
   uniq(i.up, u => u[0].toLowerCase(), w + ' upgrades');
   i.up.forEach(u => {
@@ -168,6 +169,8 @@ upg.items.forEach(i => {
     if (!upg.REG[u[2]]) err(w, 'bad register ' + u[2]);
     if (u[0].toLowerCase() === i.simple[0].toLowerCase()) err(w, 'upgrade equals the simple sentence');
     if (!u[3] || !AR.test(u[3])) err(w, 'missing Arabic note for "' + u[0] + '"');
+    if (u[4] !== undefined) { enOk(u[4], w + ' example'); arOk(u[5], w + ' example ' + u[0]); const stem = u[0].toLowerCase().slice(0, 4); if (!/[ .!?]/.test(u[0]) && u[0].length >= 4 && !u[4].toLowerCase().includes(stem)) warns.push(w + ': example does not contain "' + u[0] + '"'); }
+    if (['word', 'phrasal', 'idiom', 'colloc'].includes(i.cat) && u[4] === undefined) err(w, 'missing example for "' + u[0] + '"');
     if (/\b(colour|centre|metre|litre|per cent|organis|realis|apologis|favour|programme|licence|cheque)/i.test(u[0])) err(w, 'use American spelling: ' + u[0]);
   });
 });

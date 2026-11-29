@@ -225,12 +225,24 @@ const STUBS = () => {
 
   console.log('Level up');
   await go('upgrade'); await page.waitForSelector('.up-card');
-  ok(await page.$$eval('.up-card', c => c.length) >= 80, 'level-up tab lists the upgrade cards');
+  const nUp = await page.evaluate(() => EL.data.upgrade.items.length);
+  ok(nUp >= 300 && await page.$$eval('.up-card', c => c.length) === 40, 'level-up tab shows the first 40 of ' + nUp + ' cards');
+  await click('[data-more]'); ok(await page.$$eval('.up-card', c => c.length) === 80, '«show more» adds 40 cards');
   ok(await page.$$eval('.up-card .ex-item', c => c.length) >= 150, 'every card shows advanced alternatives with register tags');
   await click('[data-c="interview"]'); ok(await page.$$eval('.up-card', c => c.length) === (await page.evaluate(() => EL.data.upgrade.items.filter(i => i.cat === 'interview').length)), 'category filter works');
+  await click('[data-c="word"]'); ok(await page.$$eval('.up-card', c => c.length) === 40 && (await html('#view')).includes('“'), 'words category shows example sentences');
+  await click('[data-c="idiom"]'); ok(await page.$$eval('.up-card', c => c.length) === 24, 'idioms category lists 24 entries');
+  await click('[data-c="phrasal"]'); ok(await page.$$eval('.up-card', c => c.length) === 31, 'phrasal-verb category lists 31 entries');
+  await click('[data-c="colloc"]'); ok(await page.$$eval('.up-card', c => c.length) === 16, 'collocation category lists 16 entries');
   await page.evaluate(() => { window.__spoken.length = 0; document.querySelector('.up-card .ex-item [data-say]').click(); }); ok(await page.evaluate(() => window.__spoken.length > 0), 'upgrade has audio');
   await click('[data-q="match"]'); await page.waitForSelector('.qbox .opt'); ok(true, 'level-up match drill runs');
   await go('upgrade'); await click('[data-q="reg"]'); await page.waitForSelector('.qbox .opt'); ok(await page.$$eval('.qbox .opt', o => o.length === 2), 'level-up formality drill offers two options');
+  for (const c of ['ALL', 'welcome', 'retail', 'phone', 'interview', 'word', 'phrasal', 'idiom', 'colloc']) for (const k of ['match', 'reg']) {
+    await go('upgrade'); await click(`[data-c="${c}"]`);
+    if (await page.$(`[data-q="${k}"]`) === null) continue;
+    await click(`[data-q="${k}"]`); await page.waitForTimeout(120);
+    ok(await page.$('.qbox .opt') !== null, `level-up drill «${k}» in category ${c} starts without errors`);
+  }
   await go('find'); await page.fill('#fq', 'sincerely apologize'); await page.waitForTimeout(260);
   ok(await page.evaluate(() => [...document.querySelectorAll('#fres small')].some(s => s.textContent.includes('ارفع مستواك'))), 'finder index includes the upgrades');
 

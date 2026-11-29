@@ -8,7 +8,16 @@
   const items = [];
   const U = (cat, simple, up) => items.push({ id: cat + "-" + (items.length + 1), cat, simple, up });
   const REG = { casual: "ودّي", neutral: "محايد", polite: "مهذّب", formal: "رسمي" };
-  const CATS = [["welcome", "👋", "الترحيب والتحيات", "Welcome & greetings"], ["retail", "🛍️", "خدمة الزبون والبيع", "Service & selling"], ["phone", "📞", "الهاتف", "Phone"], ["interview", "🤵", "مقابلة العمل", "Job interview"]];
+  const CATS = [["welcome", "👋", "الترحيب والتحيات", "Welcome & greetings"], ["retail", "🛍️", "خدمة الزبون والبيع", "Service & selling"], ["phone", "📞", "الهاتف", "Phone"], ["interview", "🤵", "مقابلة العمل", "Job interview"],
+    ["word", "🔤", "كلمات", "Words"], ["phrasal", "🧩", "أفعال مركّبة", "Phrasal verbs"], ["idiom", "💬", "تعابير اصطلاحية", "Idioms"], ["colloc", "🔗", "متلازمات لفظية", "Collocations"]];
+  /* W(word, up, ar?) — a vocabulary word: the simple Arabic meaning is taken from the app's word lists unless given.
+     up rows: [advanced word, Arabic, register, note, example sentence, Arabic of the example].
+     X(cat, simple, up, link) — idioms / phrasal verbs / collocations; `link` is the expression of the app this entry belongs to. */
+  const lex = {};
+  ((E.data.vocab && E.data.vocab.topics) || []).forEach(t => t.words.forEach(w => { const k = w[0].toLowerCase(); if (!lex[k]) lex[k] = w[1]; }));
+  const FALLBACK = { good: "جيد", bad: "سيّئ", need: "يحتاج", want: "يريد", like: "يحبّ", love: "يعشق / يحبّ", think: "يعتقد / يفكّر", know: "يعرف", understand: "يفهم", see: "يرى", find: "يجد", use: "يستخدم", try: "يحاول / يجرّب", start: "يبدأ" };
+  const W = (word, up, ar) => items.push({ id: "word-" + (items.length + 1), cat: "word", simple: [word, ar || lex[word.toLowerCase()] || FALLBACK[word.toLowerCase()] || ""], up, inApp: !!lex[word.toLowerCase()] });
+  const X = (cat, simple, up, link) => items.push({ id: cat + "-" + (items.length + 1), cat, simple, up, link });
 
   /* ---------- welcome & greetings ---------- */
   U("welcome", ["Hello! / Hi!", "مرحبًا!"], [
@@ -280,5 +289,5 @@
   U("interview", ["I'd like to grow in this company and learn new skills.", "أودّ أن أتطوّر في هذه الشركة وأتعلّم مهارات جديدة."], [
     ["I'm looking to grow with the company and develop new skills.", "أتطلّع إلى النمو مع الشركة وتطوير مهارات جديدة.", "formal", "«grow with the company» عبارة مهنية"]]);
 
-  E.data.upgrade = { items, REG, CATS };
+  E.data.upgrade = { items, REG, CATS, U, W, X };
 })();
