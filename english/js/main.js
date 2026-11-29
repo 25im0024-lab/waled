@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const E = window.EL;
-  const ORDER = ['home', 'path', 'start', 'words', 'scenes', 'grammar', 'reading', 'listening', 'writing', 'speaking', 'work', 'retail', 'sounds', 'expressions', 'notebook', 'progress', 'placement'];
+  const ORDER = ['home', 'find', 'path', 'start', 'words', 'scenes', 'grammar', 'reading', 'listening', 'writing', 'speaking', 'work', 'retail', 'sounds', 'expressions', 'notebook', 'progress', 'placement'];
   E.tabs.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   /* First-visit welcome (3 short steps). */
   function intro() {
@@ -17,8 +17,6 @@
   }
   if (!E.S.intro) setTimeout(intro, 400);
 
-  /* Gentle backup reminder (progress lives only in this browser). */
-  if (E.S.xp >= 100 && Date.now() - (E.S.lastExport || 0) > 14 * 864e5) setTimeout(() => E.toast('💾 تذكير: صدّر نسخة احتياطية من تقدّمك (الرئيسية ← الإعدادات)'), 2500);
 
   const start = location.hash.replace('#/', '');
   E.show(E.tabs.some(t => t.id === start) ? start : 'home', false);

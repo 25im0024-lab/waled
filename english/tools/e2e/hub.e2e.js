@@ -170,6 +170,8 @@ const STUBS = () => {
   await go('retail'); await page.waitForSelector('[data-id="welcome"]');
   ok(await page.$$eval('#view .tile', t => t.length) === 14, 'retail landing shows 14 units');
   const rtPdf = await page.evaluate(async () => { const a = document.querySelector('[data-pdf]'); const r = await fetch(a.href); const b = new Uint8Array(await r.arrayBuffer()); return { ok: r.ok, head: String.fromCharCode(...b.slice(0, 5)), size: b.length }; });
+  const pocket = await page.evaluate(async () => { const a = document.querySelectorAll('[data-pdf]')[1]; if (!a) return null; const r = await fetch(a.href); const b = new Uint8Array(await r.arrayBuffer()); return { ok: r.ok, head: String.fromCharCode(...b.slice(0, 5)), size: b.length }; });
+  ok(pocket && pocket.ok && pocket.head === '%PDF-' && pocket.size > 10000, 'retail pocket card PDF is linked and downloadable');
   ok(rtPdf.ok && rtPdf.head === '%PDF-' && rtPdf.size > 100000, `retail PDF guide downloads (${Math.round(rtPdf.size / 1024)} KB)`);
   for (const uid of ['welcome', 'prices-payment', 'interview-questions']) {
     await go('retail'); await click(`[data-id="${uid}"]`); await click('[data-tab="sim"]'); await page.waitForSelector('#sim .opt');
@@ -209,6 +211,25 @@ const STUBS = () => {
   await click('[data-lv="A1"]'); await click('[data-go]'); await page.waitForTimeout(150);
   ok(await page.evaluate(() => EL.currentId) !== 'path', 'the "continue" button opens the next step');
   await go('home'); ok((await html('#view')).includes('المسار'), 'Home Today card shows the path step');
+
+  console.log('Phrase finder');
+  await go('find'); await page.waitForSelector('#fq');
+  const hit = async (q, re) => { await page.fill('#fq', q); await page.waitForTimeout(260); return page.evaluate(re => [...document.querySelectorAll('#fres .ex-item b.en')].some(b => new RegExp(re, 'i').test(b.textContent)), re); };
+  ok(await hit('استرجاع', 'return|refund'), 'finder: «استرجاع» finds return/refund phrases');
+  ok(await hit('أريد مقاس أكبر', 'bigger size|size up'), 'finder: natural Arabic question finds the size phrase');
+  ok(await hit('كاش', 'cash'), 'finder: Gulf word «كاش» finds cash phrases');
+  ok(await hit('shoes', 'shoes'), 'finder: English query works');
+  await page.fill('#fq', 'xyzxyz'); await page.waitForTimeout(260); ok((await html('#fres')).includes('لا توجد نتيجة'), 'finder: unknown query shows a friendly message');
+  await page.fill('#fq', 'سعر'); await page.waitForTimeout(260); await page.evaluate(() => { window.__spoken.length = 0; document.querySelector('#fres [data-say]').click(); }); ok(await page.evaluate(() => window.__spoken.length > 0), 'finder: result has audio');
+  await go('home'); ok((await html('#view')).includes('كيف أقول'), 'Home has a finder tile');
+
+  console.log('Backup reminder');
+  const xp0 = await page.evaluate(() => { const o = { xp: EL.S.xp, le: EL.S.lastExport }; EL.S.xp = Math.max(EL.S.xp, 40); EL.S.lastExport = 0; EL.save(); return o; });
+  await go('home'); ok(await page.$('#bk-now') !== null, 'backup banner shows when progress exists and no backup was made');
+  await click('#bk-later'); ok(await page.$('#bk-now') === null, '«remind me later» hides the banner');
+  await page.evaluate(() => { EL.S.lastExport = Date.now() - 9 * 864e5; EL.save(); }); await go('home'); ok(await page.$('#bk-now') !== null, 'banner returns after a week');
+  await click('#bk-now'); ok(await page.$('#bk-now') === null && await page.evaluate(() => Date.now() - EL.S.lastExport < 5000), 'saving a backup hides the banner and records the time');
+  await page.evaluate(o => { EL.S.xp = o.xp; EL.S.lastExport = o.le; EL.save(); }, xp0);
 
   console.log('Sounds');
   await go('sounds'); await click('[data-id="th"]'); await page.waitForSelector('svg');
