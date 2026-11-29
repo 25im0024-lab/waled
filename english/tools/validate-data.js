@@ -152,8 +152,28 @@ uniq(st.numbers, n => n[0], 'start numbers'); st.numbers.forEach(n => arOk(n[2],
 st.phrases.forEach(p => { enOk(p[0], 'start phrase'); arOk(p[1], 'start phrase ' + p[0]); });
 uniq(st.cvc, w => w[0], 'start words'); st.cvc.forEach(w => { if (!/^[a-z]{3}$/.test(w[0])) err('start:' + w[0], 'first words must have 3 letters'); arOk(w[1], 'start:' + w[0]); });
 
+/* ---- level up (advanced alternatives) ---- */
+const upg = d.upgrade, UCATS = upg.CATS.map(c => c[0]);
+uniq(upg.items, i => i.simple[0].toLowerCase() + '|' + i.cat, 'upgrade simple');
+const allPhrases = new Set([].concat(d.retail.units, d.work.units).flatMap(u => u.phrases.map(p => p[0])).concat(d.start.phrases.map(p => p[0])));
+upg.items.forEach(i => {
+  const w = 'upgrade:' + i.id;
+  if (!UCATS.includes(i.cat)) err(w, 'unknown category ' + i.cat);
+  enOk(i.simple[0], w); arOk(i.simple[1], w);
+  if (!allPhrases.has(i.simple[0])) warns.push(w + ': simple sentence is not one of the unit phrases — "' + i.simple[0] + '"');
+  if (!i.up.length) err(w, 'no upgrades');
+  uniq(i.up, u => u[0].toLowerCase(), w + ' upgrades');
+  i.up.forEach(u => {
+    enOk(u[0], w); arOk(u[1], w);
+    if (!upg.REG[u[2]]) err(w, 'bad register ' + u[2]);
+    if (u[0].toLowerCase() === i.simple[0].toLowerCase()) err(w, 'upgrade equals the simple sentence');
+    if (!u[3] || !AR.test(u[3])) err(w, 'missing Arabic note for "' + u[0] + '"');
+    if (/\b(colour|centre|metre|litre|per cent|organis|realis|apologis|favour|programme|licence|cheque)/i.test(u[0])) err(w, 'use American spelling: ' + u[0]);
+  });
+});
+
 /* ---- summary ---- */
-console.log(`topics ${d.vocab.topics.length} · words ${nWords} · scenes ${d.scenes.length} · grammar ${d.grammar.lessons.length} · reading ${d.reading.texts.length} · dialogues ${d.listening.dialogues.length} · writing ${d.writing.tasks.length} · work ${d.work.units.length} · retail ${d.retail.units.length} (+${d.retail.interview.length} interview Q) · expressions ${d.expressions.idioms.length + d.expressions.phrasal.length + d.expressions.colloc.length} · speaking ${d.speaking.tasks.length} · placement ${d.placement.items.length}`);
+console.log(`topics ${d.vocab.topics.length} · words ${nWords} · scenes ${d.scenes.length} · grammar ${d.grammar.lessons.length} · reading ${d.reading.texts.length} · dialogues ${d.listening.dialogues.length} · writing ${d.writing.tasks.length} · work ${d.work.units.length} · retail ${d.retail.units.length} (+${d.retail.interview.length} interview Q) · level-up ${upg.items.length} · expressions ${d.expressions.idioms.length + d.expressions.phrasal.length + d.expressions.colloc.length} · speaking ${d.speaking.tasks.length} · placement ${d.placement.items.length}`);
 warns.slice(0, 15).forEach(w => console.log('warn  ' + w));
 if (warns.length > 15) console.log(`warn  … and ${warns.length - 15} more`);
 if (errors.length) { errors.forEach(e => console.log('ERROR ' + e)); console.log(`\n${errors.length} error(s)`); process.exit(1); }

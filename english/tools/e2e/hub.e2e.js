@@ -223,6 +223,17 @@ const STUBS = () => {
   await page.fill('#fq', 'سعر'); await page.waitForTimeout(260); await page.evaluate(() => { window.__spoken.length = 0; document.querySelector('#fres [data-say]').click(); }); ok(await page.evaluate(() => window.__spoken.length > 0), 'finder: result has audio');
   await go('home'); ok((await html('#view')).includes('كيف أقول'), 'Home has a finder tile');
 
+  console.log('Level up');
+  await go('upgrade'); await page.waitForSelector('.up-card');
+  ok(await page.$$eval('.up-card', c => c.length) >= 80, 'level-up tab lists the upgrade cards');
+  ok(await page.$$eval('.up-card .ex-item', c => c.length) >= 150, 'every card shows advanced alternatives with register tags');
+  await click('[data-c="interview"]'); ok(await page.$$eval('.up-card', c => c.length) === (await page.evaluate(() => EL.data.upgrade.items.filter(i => i.cat === 'interview').length)), 'category filter works');
+  await page.evaluate(() => { window.__spoken.length = 0; document.querySelector('.up-card .ex-item [data-say]').click(); }); ok(await page.evaluate(() => window.__spoken.length > 0), 'upgrade has audio');
+  await click('[data-q="match"]'); await page.waitForSelector('.qbox .opt'); ok(true, 'level-up match drill runs');
+  await go('upgrade'); await click('[data-q="reg"]'); await page.waitForSelector('.qbox .opt'); ok(await page.$$eval('.qbox .opt', o => o.length === 2), 'level-up formality drill offers two options');
+  await go('find'); await page.fill('#fq', 'sincerely apologize'); await page.waitForTimeout(260);
+  ok(await page.evaluate(() => [...document.querySelectorAll('#fres small')].some(s => s.textContent.includes('ارفع مستواك'))), 'finder index includes the upgrades');
+
   console.log('Backup reminder');
   const xp0 = await page.evaluate(() => { const o = { xp: EL.S.xp, le: EL.S.lastExport }; EL.S.xp = Math.max(EL.S.xp, 40); EL.S.lastExport = 0; EL.save(); return o; });
   await go('home'); ok(await page.$('#bk-now') !== null, 'backup banner shows when progress exists and no backup was made');

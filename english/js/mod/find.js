@@ -51,6 +51,7 @@
     };
     const D = E.data;
     [['work', 'العمل'], ['retail', 'المول']].forEach(([id, lab]) => ((D[id] && D[id].units) || []).forEach(u => u.phrases.forEach(p => add(p[0], p[1], 0, lab + ' · ' + u.title[1], p[2]))));
+    ((D.upgrade && D.upgrade.items) || []).forEach(i => i.up.forEach(u => add(u[0], u[1], 0, 'ارفع مستواك · ' + D.upgrade.REG[u[2]], u[3])));
     (D.start.phrases || []).forEach(p => add(p[0], p[1], 0, 'ابدأ · عبارات أولى', p[2]));
     ((D.retail && D.retail.interview) || []).forEach(q => { add(q.q[0], q.q[1], 1, 'مقابلة · سؤال'); if (q.a2) add(q.a2[0], q.a2[1], 1, 'مقابلة · إجابة نموذجية'); });
     ((D.vocab && D.vocab.topics) || []).forEach(t => t.words.forEach(w => add(w[0], w[1], 2, 'كلمات · ' + t.ar)));
