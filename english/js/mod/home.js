@@ -23,6 +23,7 @@
     const S = E.S, dueW = E.srs.due(E.mod.words.all.map(x => x.key)).length, dueN = E.nb.due().length, n = nextUp();
     const row = (done, label, btn, attr) => `<div class="ex-item"><span>${done ? '✅' : '⬜'} ${label}</span><button class="sm ${done ? '' : 'primary'}" ${attr}>${btn}</button></div>`;
     const steps = [];
+    const pn = E.mod.path && E.mod.path.next(S.level); if (pn) steps.push(row(false, `المسار: <b class="en" dir="ltr">${esc(pn.title[0])}</b>`, 'تابع', 'data-t="path"'));
     steps.push(row(!dueW, dueW ? `مراجعة ${dueW} كلمة مستحقّة` : 'لا كلمات مستحقّة للمراجعة', 'ابدأ', 'data-t="words"'));
     steps.push(row(!dueN, dueN ? `مراجعة ${dueN} خطأ من دفتر الأخطاء` : 'دفتر الأخطاء نظيف', 'ابدأ', 'data-t="nb"'));
     if (n.g) steps.push(row(false, `درس قواعد: <b class="en" dir="ltr">${esc(n.g.en)}</b>`, 'افتح', 'data-t="g"'));
@@ -33,7 +34,7 @@
   function bindToday() {
     const n = nextUp(), go = (tab, fn) => { E.show(tab); if (fn) fn(); };
     const map = {
-      words: () => go('words'), nb: () => go('notebook'),
+      path: () => { const x = E.mod.path.next(E.S.level); if (x) x.open(); }, words: () => go('words'), nb: () => go('notebook'),
       g: () => go('grammar', () => E.mod.grammar.lesson(n.g)),
       s: () => n.skill === 'r' ? go('reading', () => E.mod.reading.open(n.r)) : go('listening', () => E.mod.listening.open(n.l)),
       w: () => go('work', () => E.mod.work.open(n.w))
@@ -45,7 +46,7 @@
     const S = E.S, due = E.srs.due(E.mod.words ? E.mod.words.all.map(x => x.key) : []).length, goalPct = Math.min(100, Math.round(100 * E.todayXp() / S.goal));
     const tiles = [
       ['words', '📚', 'Words', 'الكلمات'], ['scenes', '🖼️', 'Picture scenes', 'مشاهد مصوّرة'], ['grammar', '🧩', 'Grammar', 'القواعد'], ['reading', '📖', 'Reading', 'القراءة'],
-      ['listening', '🎧', 'Listening', 'الاستماع'], ['writing', '✍️', 'Writing', 'الكتابة'], ['sounds', '🗣️', 'Sounds', 'النطق'], ['expressions', '💬', 'Expressions', 'تعابير وأفعال'], ['work', '💼', 'English for Work', 'الإنجليزية في العمل']
+      ['listening', '🎧', 'Listening', 'الاستماع'], ['writing', '✍️', 'Writing', 'الكتابة'], ['sounds', '🗣️', 'Sounds', 'النطق'], ['expressions', '💬', 'Expressions', 'تعابير وأفعال'], ['work', '💼', 'English for Work', 'الإنجليزية في العمل'], ['retail', '🛍️', 'English for Retail', 'الإنجليزية في المول']
     ];
     $('#view').innerHTML = `
     <div class="card"><div class="hello"><div style="font-size:3rem">👋</div><div style="flex:1"><h2 style="margin:0">أهلًا! Welcome</h2><div class="muted">اختر مستواك وابدأ. كل شيء بالعربية والإنجليزية.</div></div></div>

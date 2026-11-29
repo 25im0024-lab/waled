@@ -16,10 +16,10 @@
     ], [mc('Where is Tom from?', ['Canada', 'Egypt', 'Dubai'], 'Canada', 'من أين توم؟'), mc('What does Sara do?', ['She is a teacher', 'She is a student', 'She is a doctor'], 'She is a student', 'ماذا تعمل سارة؟'), tf('Tom teaches maths.', true, 'توم يدرّس الرياضيات.'), fill('Sara lives in ____.', ['Dubai'], 'سارة تسكن في …')]),
 
     D('cafe', 'A1', '☕', ['At the café', 'في المقهى'], { A: M('Waiter', '🧑‍🍳'), B: F('Customer', '👩') }, [
-      ['A', 'Good morning. What would you like?', 'صباح الخير. ماذا تريدين؟'], ['B', "Good morning. I'd like a coffee, please.", 'صباح الخير. أريد قهوة من فضلك.'], ['A', 'Anything to eat?', 'هل تريدين شيئًا لتأكليه؟'],
+      ['A', 'Good morning. What would you like?', 'صباح الخير. ماذا تريدين؟'], ['B', "Good morning. I'd like a coffee, please.", 'صباح الخير. أريد قهوة من فضلك.'], ['A', 'Anything to eat?', 'هل تريدين شيئًا تأكلينه؟'],
       ['B', 'Yes, a cheese sandwich, please.', 'نعم، شطيرة جبن من فضلك.'], ['A', 'Large or small coffee?', 'قهوة كبيرة أم صغيرة؟'], ['B', 'A large one, please.', 'كبيرة من فضلك.'],
-      ['A', "That's six dollars.", 'الحساب ستة دولارات.'], ['B', 'Here you are. Thank you!', 'تفضّل. شكرًا لك!'], ['A', "You're welcome. Enjoy your meal!", 'عفوًا. بالهناء والعافية!']
-    ], [mc('What does the customer drink?', ['Tea', 'Coffee', 'Juice'], 'Coffee', 'ماذا تشرب الزبونة؟'), mc('What does she eat?', ['A cheese sandwich', 'A cake', 'A salad'], 'A cheese sandwich', 'ماذا تأكل؟'), fill('It is ____ dollars.', ['six', '6'], 'الحساب … دولارات.'), tf('She wants a small coffee.', false, 'تريد قهوة صغيرة.')]),
+      ['A', "That's six dinars.", 'الحساب ستة دنانير.'], ['B', 'Here you are. Thank you!', 'تفضّل. شكرًا لك!'], ['A', "You're welcome. Enjoy your meal!", 'عفوًا. بالهناء والعافية!']
+    ], [mc('What does the customer drink?', ['Tea', 'Coffee', 'Juice'], 'Coffee', 'ماذا تشرب الزبونة؟'), mc('What does she eat?', ['A cheese sandwich', 'A cake', 'A salad'], 'A cheese sandwich', 'ماذا تأكل؟'), fill('It is ____ dinars.', ['six', '6'], 'الحساب … دنانير.'), tf('She wants a small coffee.', false, 'تريد قهوة صغيرة.')]),
 
     D('time', 'A1', '⏰', ['What time is it?', 'كم الساعة؟'], { A: F('Mina', '👧'), B: M('Ali', '👦') }, [
       ['A', 'Excuse me, what time is it?', 'عفوًا، كم الساعة؟'], ['B', "It's half past three.", 'الساعة الثالثة والنصف.'], ['A', 'Thanks. When does the bus come?', 'شكرًا. متى تأتي الحافلة؟'],
@@ -35,8 +35,8 @@
     D('hotel', 'A2', '🏨', ['Booking a hotel room', 'حجز غرفة في فندق'], { A: F('Receptionist', '👩‍💼'), B: M('Guest', '🧳') }, [
       ['A', 'Good evening, Palm Hotel. How can I help you?', 'مساء الخير، فندق بالم. كيف أساعدك؟'], ['B', "Hello. I'd like to book a room for two nights, please.", 'مرحبًا. أريد حجز غرفة لليلتين من فضلك.'], ['A', 'Certainly. Single or double?', 'بكل سرور. مفردة أم مزدوجة؟'],
       ['B', 'A double room, please.', 'غرفة مزدوجة من فضلك.'], ['A', 'What date are you arriving?', 'في أي تاريخ ستصل؟'], ['B', 'On the fifth of March.', 'في الخامس من مارس.'],
-      ['A', "It's seventy dollars a night, and breakfast is included.", 'السعر سبعون دولارًا لليلة، والفطور مشمول.'], ['B', 'That sounds good. Can I pay by card?', 'هذا جيد. هل يمكنني الدفع بالبطاقة؟'], ['A', 'Yes, of course. May I have your name?', 'نعم بالطبع. هل لي باسمك؟'], ['B', "It's Ahmed Hassan.", 'أحمد حسن.']
-    ], [mc('How many nights does he want?', ['One', 'Two', 'Five'], 'Two', 'كم ليلة يريد؟'), mc('How much is the room per night?', ['$50', '$70', '$90'], '$70', 'كم سعر الليلة؟'), tf('Breakfast is included.', true, 'الفطور مشمول.'), fill('He is arriving on the ____ of March.', ['fifth', '5th'], 'سيصل في … من مارس.')]),
+      ['A', "It's seventy dinars a night, and breakfast is included.", 'السعر سبعون دينارًا لليلة، والفطور مشمول.'], ['B', 'That sounds good. Can I pay by card?', 'هذا جيد. هل يمكنني الدفع بالبطاقة؟'], ['A', 'Yes, of course. May I have your name?', 'نعم بالطبع. هل لي باسمك؟'], ['B', "It's Ahmed Hassan.", 'أحمد حسن.']
+    ], [mc('How many nights does he want?', ['One', 'Two', 'Five'], 'Two', 'كم ليلة يريد؟'), mc('How much is the room per night?', ['KD 50', 'KD 70', 'KD 90'], 'KD 70', 'كم سعر الليلة؟'), tf('Breakfast is included.', true, 'الفطور مشمول.'), fill('He is arriving on the ____ of March.', ['fifth', '5th'], 'سيصل في … من مارس.')]),
 
     D('plans', 'A2', '🎬', ['Making plans', 'وضع خطة للخروج'], { A: M('Omar', '👨'), B: F('Lina', '👩') }, [
       ['A', 'Hi, Lina. What are you doing on Saturday?', 'مرحبًا يا لينا. ماذا ستفعلين يوم السبت؟'], ['B', 'Nothing special. Why?', 'لا شيء مميز. لماذا؟'], ['A', "There's a new film at the cinema. Do you want to come?", 'يوجد فيلم جديد في السينما. هل تريدين المجيء؟'],

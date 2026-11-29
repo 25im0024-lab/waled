@@ -95,23 +95,35 @@ d.writing.errors.forEach(e => {
   arOk(e.ar, w0);
 });
 
-/* ---- work ---- */
-uniq(d.work.units, u => u.id, 'work units');
-d.work.units.forEach(u => {
-  const w0 = 'work:' + u.id;
-  if (!LEVELS.includes(u.level)) err(w0, 'bad level');
-  if (u.phrases.length < 8) err(w0, 'needs >=8 phrases'); u.phrases.forEach(p => { enOk(p[0], w0); arOk(p[1], w0); });
-  u.dialogue.lines.forEach((l, i) => { if (!u.dialogue.speakers[l[0]]) err(`${w0}/l${i}`, 'unknown speaker'); arOk(l[2], `${w0}/l${i}`); });
-  if (new Set(u.dialogue.lines.map(l => l[0])).size < 2) err(w0, 'dialogue needs 2 speakers');
-  if (u.sim.length < 3) err(w0, 'needs >=3 simulation steps');
-  u.sim.forEach((s, i) => {
-    const w1 = `${w0}/sim${i}`; arOk(s.say[1], w1);
-    const best = s.opts.filter(o => o[1] === 2).length; if (best !== 1) err(w1, `needs exactly one best option (found ${best})`);
-    if (s.opts.length < 3) err(w1, 'needs >=3 options');
-    s.opts.forEach(o => { arOk(o[3], w1); enOk(o[2], w1); });
+/* ---- work + retail units (same shape) ---- */
+function checkUnits(label, units) {
+  uniq(units, u => u.id, label + ' units');
+  units.forEach(u => {
+    const w0 = label + ':' + u.id;
+    if (!LEVELS.includes(u.level)) err(w0, 'bad level');
+    if (u.phrases.length < 8) err(w0, 'needs >=8 phrases'); u.phrases.forEach(p => { enOk(p[0], w0); arOk(p[1], w0); });
+    uniq(u.phrases, p => p[0], w0 + ' phrases');
+    u.dialogue.lines.forEach((l, i) => { if (!u.dialogue.speakers[l[0]]) err(`${w0}/l${i}`, 'unknown speaker'); enOk(l[1], `${w0}/l${i}`); arOk(l[2], `${w0}/l${i}`); });
+    if (new Set(u.dialogue.lines.map(l => l[0])).size < 2) err(w0, 'dialogue needs 2 speakers');
+    if (u.sim.length < 3) err(w0, 'needs >=3 simulation steps');
+    u.sim.forEach((s, i) => {
+      const w1 = `${w0}/sim${i}`; arOk(s.say[1], w1);
+      const best = s.opts.filter(o => o[1] === 2).length; if (best !== 1) err(w1, `needs exactly one best option (found ${best})`);
+      if (s.opts.length < 3) err(w1, 'needs >=3 options');
+      s.opts.forEach(o => { arOk(o[3], w1); enOk(o[2], w1); if (![0, 1, 2].includes(o[1])) err(w1, 'bad quality value'); });
+    });
+    if (!u.ai || !u.ai.role || u.ai.role.length !== 2) err(w0, 'needs ai.role [ai, learner] and goal');
+    if (u.email) u.email.body.forEach(l => { enOk(l[0], w0 + ' email'); arOk(l[1], w0 + ' email'); });
   });
-  if (!u.ai || !u.ai.role || u.ai.role.length !== 2) err(w0, 'needs ai.role [ai, learner] and goal');
-});
+}
+checkUnits('work', d.work.units);
+checkUnits('retail', d.retail.units);
+if (d.retail.units.length < 12) err('retail', 'needs >=12 units');
+d.retail.units.forEach(u => { if (u.dialogue.lines.length < 10) err('retail:' + u.id, 'dialogue needs >=10 lines (more sentences)'); if (u.phrases.length < 12) err('retail:' + u.id, 'needs >=12 phrases'); });
+d.retail.interview.forEach((q, i) => { const w0 = 'interview' + i; ['q', 'a2', 'b1', 'tip', 'frame'].forEach(k => { if (!q[k] || q[k].length !== 2) err(w0, 'missing ' + k); }); enOk(q.q[0], w0); arOk(q.q[1], w0); enOk(q.a2[0], w0); arOk(q.a2[1], w0); enOk(q.b1[0], w0); arOk(q.b1[1], w0); if (q.b1[0].length <= q.a2[0].length) err(w0, 'B1 answer should be longer than the A2 answer'); });
+if (d.retail.interview.length < 20) err('retail', 'needs >=20 interview questions');
+['tops', 'shoesWomen', 'shoesMen'].forEach(k => { const t = d.retail.sizes[k]; t.rows.forEach(r => { if (r.length !== t.head.length) err('sizes:' + k, 'row length differs from header'); }); arOk(t.note[1], 'sizes:' + k); });
+d.retail.topicIds.forEach(id => { if (!d.vocab.topics.some(t => t.id === id)) err('retail', 'missing vocab topic ' + id); });
 
 /* ---- sounds / expressions / placement ---- */
 d.sounds.cards.forEach(c => { if (c.words.length < 4) err('sound:' + c.id, 'needs >=4 pairs'); arOk(c.note[1], 'sound:' + c.id); });
@@ -132,8 +144,16 @@ d.speaking.tasks.forEach(t => {
 });
 LEVELS.forEach(l => { if (d.speaking.tasks.filter(t => t.level === l).length < 3) err('speaking', 'needs >=3 tasks at ' + l); if (!d.cando[l] || d.cando[l].length < 6) err('cando ' + l, 'needs >=6 statements'); (d.cando[l] || []).forEach((c, i) => { enOk(c[1], 'cando ' + l + i); arOk(c[2], 'cando ' + l + i); }); });
 
+/* ---- start here ---- */
+const st = d.start;
+if (st.alphabet.length !== 26 || st.alphabet.some((r, i) => r[0] !== String.fromCharCode(65 + i))) err('start', 'alphabet must be A–Z in order');
+st.alphabet.forEach(r => { if (!r[3].toLowerCase().includes(r[0].toLowerCase()) && r[0] !== 'X') err('start:' + r[0], 'example word should contain the letter'); arOk(r[2], 'start:' + r[0]); arOk(r[5], 'start:' + r[0]); if (!r[4]) err('start:' + r[0], 'missing emoji'); });
+uniq(st.numbers, n => n[0], 'start numbers'); st.numbers.forEach(n => arOk(n[2], 'start:num' + n[0]));
+st.phrases.forEach(p => { enOk(p[0], 'start phrase'); arOk(p[1], 'start phrase ' + p[0]); });
+uniq(st.cvc, w => w[0], 'start words'); st.cvc.forEach(w => { if (!/^[a-z]{3}$/.test(w[0])) err('start:' + w[0], 'first words must have 3 letters'); arOk(w[1], 'start:' + w[0]); });
+
 /* ---- summary ---- */
-console.log(`topics ${d.vocab.topics.length} · words ${nWords} · scenes ${d.scenes.length} · grammar ${d.grammar.lessons.length} · reading ${d.reading.texts.length} · dialogues ${d.listening.dialogues.length} · writing ${d.writing.tasks.length} · work ${d.work.units.length} · expressions ${d.expressions.idioms.length + d.expressions.phrasal.length + d.expressions.colloc.length} · speaking ${d.speaking.tasks.length} · placement ${d.placement.items.length}`);
+console.log(`topics ${d.vocab.topics.length} · words ${nWords} · scenes ${d.scenes.length} · grammar ${d.grammar.lessons.length} · reading ${d.reading.texts.length} · dialogues ${d.listening.dialogues.length} · writing ${d.writing.tasks.length} · work ${d.work.units.length} · retail ${d.retail.units.length} (+${d.retail.interview.length} interview Q) · expressions ${d.expressions.idioms.length + d.expressions.phrasal.length + d.expressions.colloc.length} · speaking ${d.speaking.tasks.length} · placement ${d.placement.items.length}`);
 warns.slice(0, 15).forEach(w => console.log('warn  ' + w));
 if (warns.length > 15) console.log(`warn  … and ${warns.length - 15} more`);
 if (errors.length) { errors.forEach(e => console.log('ERROR ' + e)); console.log(`\n${errors.length} error(s)`); process.exit(1); }

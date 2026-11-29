@@ -85,6 +85,6 @@
     draw();
   }
 
-  E.mod.speaking = { tasks: D.tasks };
+  E.mod.speaking = { tasks: D.tasks, open: task };
   E.register('speaking', 'التحدّث', '🎙️', landing, 75);
 })();

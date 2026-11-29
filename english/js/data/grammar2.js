@@ -115,13 +115,13 @@
     ]),
 
     L('directions', 'A2', '🧭', 'Directions', 'الاتجاهات والوصف', 'directions', [
-      { t: ['To give directions use imperatives: Go straight. Turn left / right. Take the first / second left. Cross the road.', 'نعطي الاتجاهات بصيغة الأمر: Go straight (سِر مباشرة). Turn left / right (انعطف يسارًا / يمينًا). Take the first left (أول منعطف يسار).'],
-        ex: [['Go straight and turn left at the bank.', 'سِر مباشرة وانعطف يسارًا عند البنك.'], ['Take the second right.', 'اتّخذ ثاني منعطف يمين.']] },
+      { t: ['To give directions use imperatives: Go straight. Turn left / right. Take the first / second left. Cross the road.', 'نعطي الاتجاهات بصيغة الأمر: Go straight (سِر مباشرة). Turn left / right (انعطف يسارًا / يمينًا). Take the first left (أول منعطف على اليسار).'],
+        ex: [['Go straight and turn left at the bank.', 'سِر مباشرة وانعطف يسارًا عند البنك.'], ['Take the second right.', 'خذ المنعطف الثاني على اليمين.']] },
       { t: ['Describe the place: on the left / on the right, opposite, next to, between, at the corner, near, far from. Prepositions of movement: across, along, past, through.', 'ولوصف المكان: on the left (على اليسار)، opposite (مقابل)، next to (بجانب)، at the corner (عند الزاوية). وحروف الحركة: across (عبر)، along (على طول)، past (بعد/متجاوزًا).'],
         ex: [['The pharmacy is opposite the bank.', 'الصيدلية مقابل البنك.'], ['Walk along the street and go past the park.', 'امشِ على طول الشارع وتجاوز الحديقة.']], warn: ['Excuse me, how can I get to the station?', 'للسؤال بأدب: Excuse me, how can I get to …؟'] }
     ], [
       mc('___ left at the traffic light.', ['Turn', 'Turns', 'Turning'], 'Turn'), mc('The bank is ___ the school. (in front, across the street)', ['opposite', 'under', 'inside'], 'opposite'), mc('Walk ___ the road. (to the other side)', ['across', 'under', 'at'], 'across'),
-      mc('"Go straight" means:', ['سِر مباشرة', 'انعطف يمينًا', 'ارجع'], 'سِر مباشرة'), fill('Take the ____ left. (1st)', 'first', 'اتّخذ أول منعطف يسار.'), fill('The shop is ____ the corner. (at / on)', 'at', 'المحلّ عند الزاوية.'), ord('Excuse me, where is the bank?', 'عفوًا، أين البنك؟'), ord('Turn right and go straight.', 'انعطف يمينًا وسِر مباشرة.')
+      mc('"Go straight" means:', ['سِر مباشرة', 'انعطف يمينًا', 'ارجع'], 'سِر مباشرة'), fill('Take the ____ left. (1st)', 'first', 'خذ أول منعطف على اليسار.'), fill('The shop is ____ the corner. (at / on)', 'at', 'المحلّ عند الزاوية.'), ord('Excuse me, where is the bank?', 'عفوًا، أين البنك؟'), ord('Turn right and go straight.', 'انعطف يمينًا وسِر مباشرة.')
     ]),
 
     L('object-pronouns', 'A2', '🫱', 'Object and possessive pronouns', 'ضمائر المفعول وضمائر الملكية', null, [

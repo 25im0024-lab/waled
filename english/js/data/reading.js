@@ -21,9 +21,9 @@
 
     X('market', 'A1', '🛒', ['At the market', 'في السوق'], [
       ['It is Saturday. Huda is at the market.', 'إنه يوم السبت. هدى في السوق.'], ['She wants some fruit and vegetables.', 'تريد بعض الفاكهة والخضار.'], ['"How much are the apples?" she asks.', '«بكم التفاح؟» تسأل.'],
-      ['"They are two dollars a kilo," says the man.', '«سعره دولاران للكيلو» يقول الرجل.'], ['She buys three kilos of apples and a big watermelon.', 'تشتري ثلاثة كيلوغرامات من التفاح وبطيخة كبيرة.'], ['Then she buys tomatoes, potatoes and onions.', 'ثم تشتري طماطم وبطاطا وبصلًا.'],
-      ['She pays ten dollars. "Thank you!" says Huda.', 'تدفع عشرة دولارات. «شكرًا لك!» تقول هدى.'], ['"You are welcome," says the man.', '«عفوًا» يقول الرجل.']
-    ], { kilo: 'كيلوغرام', watermelon: 'بطيخ', onions: 'بصل', vegetables: 'خضروات', fruit: 'فاكهة' }, [mc('How much are the apples?', ['Two dollars a kilo', 'Ten dollars', 'Three dollars a kilo'], 'Two dollars a kilo', 'كم سعر التفاح؟'), mc('How many kilos of apples does she buy?', ['One', 'Two', 'Three'], 'Three', 'كم كيلو تفاح تشتري؟'), tf('Huda is at the market on Friday.', false, 'هدى في السوق يوم الجمعة.'), fill('She pays ____ dollars.', ['ten', '10'], 'تدفع … دولارات.')]),
+      ['"They are two dinars a kilo," says the man.', '«سعره ديناران للكيلو» يقول الرجل.'], ['She buys three kilos of apples and a big watermelon.', 'تشتري ثلاثة كيلوغرامات من التفاح وبطيخة كبيرة.'], ['Then she buys tomatoes, potatoes and onions.', 'ثم تشتري طماطم وبطاطا وبصلًا.'],
+      ['She pays ten dinars. "Thank you!" says Huda.', 'تدفع عشرة دنانير. «شكرًا لك!» تقول هدى.'], ['"You are welcome," says the man.', '«عفوًا» يقول الرجل.']
+    ], { kilo: 'كيلوغرام', watermelon: 'بطيخ', onions: 'بصل', vegetables: 'خضروات', fruit: 'فاكهة' }, [mc('How much are the apples?', ['Two dinars a kilo', 'Ten dinars', 'Three dinars a kilo'], 'Two dinars a kilo', 'كم سعر التفاح؟'), mc('How many kilos of apples does she buy?', ['One', 'Two', 'Three'], 'Three', 'كم كيلو تفاح تشتري؟'), tf('Huda is at the market on Friday.', false, 'هدى في السوق يوم الجمعة.'), fill('She pays ____ dinars.', ['ten', '10'], 'تدفع … دنانير.')]),
 
     X('house', 'A1', '🏡', ['My house', 'بيتي'], [
       ['I live in a small house with my family.', 'أسكن في بيت صغير مع عائلتي.'], ['There are three bedrooms, a kitchen and a living room.', 'يوجد ثلاث غرف نوم ومطبخ وغرفة معيشة.'], ['My room is next to the kitchen.', 'غرفتي بجانب المطبخ.'],

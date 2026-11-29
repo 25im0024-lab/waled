@@ -90,6 +90,6 @@
     const ai = $('[data-ai]'); if (ai) ai.onclick = () => E.ai.feedback(t, ta.value, $('#rep'));
   }
 
-  E.mod.writing = { check, tasks: D.tasks };
+  E.mod.writing = { check, tasks: D.tasks, open: task };
   E.register('writing', 'الكتابة', '✍️', landing, 70);
 })();
