@@ -32,7 +32,7 @@ const STUBS = () => {
 
   console.log('Shell');
   const tabs = await page.$$eval('#nav button', b => b.map(x => x.dataset.t));
-  ok(['home', 'words', 'scenes', 'grammar', 'reading', 'listening', 'writing', 'speaking', 'work', 'sounds', 'expressions', 'notebook', 'progress'].every(t => tabs.includes(t)), 'all 13 tabs present: ' + tabs.join(','));
+  ok(['home', 'words', 'scenes', 'grammar', 'reading', 'listening', 'writing', 'speaking', 'work', 'retail', 'sounds', 'expressions', 'notebook', 'progress'].every(t => tabs.includes(t)), 'all 14 tabs present: ' + tabs.join(','));
   ok(!tabs.includes('placement'), 'placement tab is hidden from the nav');
   for (const t of tabs) { await go(t); const h = await html('#view'); ok(h.length > 200, `tab "${t}" renders`); ok(await noOverflow(), `tab "${t}" has no horizontal overflow at 420px`); }
 
@@ -165,6 +165,32 @@ const STUBS = () => {
   await go('work');
   const pdf = await page.evaluate(async () => { const a = document.querySelector('[data-pdf]'); const r = await fetch(a.href); const b = new Uint8Array(await r.arrayBuffer()); return { ok: r.ok, type: r.headers.get('content-type'), head: String.fromCharCode(...b.slice(0, 5)), size: b.length, dl: a.getAttribute('download') }; });
   ok(pdf.ok && pdf.head === '%PDF-' && pdf.size > 100000 && pdf.dl, `Work tab links to a downloadable PDF guide (${Math.round(pdf.size / 1024)} KB)`);
+
+  console.log('English for Retail (Kuwait)');
+  await go('retail'); await page.waitForSelector('[data-id="welcome"]');
+  ok(await page.$$eval('#view .tile', t => t.length) === 14, 'retail landing shows 14 units');
+  const rtPdf = await page.evaluate(async () => { const a = document.querySelector('[data-pdf]'); const r = await fetch(a.href); const b = new Uint8Array(await r.arrayBuffer()); return { ok: r.ok, head: String.fromCharCode(...b.slice(0, 5)), size: b.length }; });
+  ok(rtPdf.ok && rtPdf.head === '%PDF-' && rtPdf.size > 100000, `retail PDF guide downloads (${Math.round(rtPdf.size / 1024)} KB)`);
+  for (const uid of ['welcome', 'prices-payment', 'interview-questions']) {
+    await go('retail'); await click(`[data-id="${uid}"]`); await click('[data-tab="sim"]'); await page.waitForSelector('#sim .opt');
+    const steps = await page.evaluate(u => EL.data.retail.units.find(x => x.id === u).sim, uid);
+    for (const s of steps) { const best = s.opts.find(o => o[1] === 2)[0]; await page.evaluate(b => [...document.querySelectorAll('#sim .opt')].find(x => x.textContent === b).click(), best); await page.waitForSelector('#sim [data-next]'); await click('#sim [data-next]'); }
+    await page.waitForSelector('#sim .meter');
+    ok(await page.evaluate(u => EL.S.done['rt:' + u].best === 100, uid), `retail unit "${uid}": all best replies → 100%`);
+  }
+  await go('retail'); await click('[data-id="prices-payment"]'); await click('[data-tab="dialogue"]'); await page.waitForSelector('[data-rp]');
+  ok(await page.$$eval('.bubble', b => b.length) >= 12, 'dialogue has 12+ lines (longer conversations)');
+  await go('retail'); await click('[data-extra="0"]'); await page.waitForSelector('[data-mock]');
+  ok(await page.evaluate(() => EL.data.retail.interview.length >= 20 && !!document.querySelector('#ans .en')), 'interview bank shows a question and a model answer');
+  await click('[data-l="a2"]'); await click('[data-say]'); await click('[data-got]'); ok(await page.evaluate(() => Object.keys(EL.S.done).some(k => k.startsWith('rtq:'))), 'marking an interview answer as learned is saved');
+  await click('[data-mock]'); await page.waitForSelector('[data-model]'); await click('[data-model]'); ok((await html('#mod')).length > 30, 'mock interview asks a question and reveals the model');
+  await go('retail'); await click('[data-extra="1"]'); await page.waitForSelector('table.sz');
+  ok(await page.$$eval('table.sz', t => t.length) === 3, 'size guide shows the 3 size tables');
+  await go('retail'); await click('[data-extra="2"]'); await page.waitForSelector('#view [data-t]');
+  ok(await page.$$eval('#view [data-t]', t => t.length) === 6, 'retail words chooser lists 6 topics');
+  await click('[data-t="rt-clothes"]'); await page.waitForSelector('[data-show]'); ok(true, 'retail flashcards open');
+  for (const sc of ['boutique', 'shoestore']) { await go('retail'); await click(`[data-extra="${sc === 'boutique' ? 3 : 4}"]`); await page.waitForSelector('svg .obj'); ok(await page.$$eval('svg .obj', n => n.length) >= 10, `${sc} scene opens with 10+ tappable objects`); }
+  await go('retail'); await click('[data-id="shoes"]'); await click('[data-tab="phrases"]'); ok(await page.$$eval('.ex-item', n => n.length) >= 14, 'retail unit lists 14 phrases');
 
   console.log('Sounds');
   await go('sounds'); await click('[data-id="th"]'); await page.waitForSelector('svg');

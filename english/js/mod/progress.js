@@ -16,7 +16,8 @@
       ['🎧', 'الاستماع · Listening', ...cnt(E.mod.listening.dialogues, 'l:'), 'listening'],
       ['✍️', 'الكتابة · Writing', ...cnt(E.mod.writing.tasks, 'wr:'), 'writing'],
       ['🎙️', 'التحدّث · Speaking', ...cnt(E.mod.speaking.tasks, 'sp:'), 'speaking'],
-      ['💼', 'العمل · Work', ...cnt(E.mod.work.units, 'w:'), 'work']
+      ['💼', 'العمل · Work', ...cnt(E.mod.work.units, 'w:'), 'work'],
+      ['🛍️', 'المول · Retail', ...cnt(E.mod.retail.units, 'rt:'), 'retail']
     ];
     return rows.filter(r => r[3] > 0);
   }

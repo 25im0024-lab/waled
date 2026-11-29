@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const E = window.EL;
-  const ORDER = ['home', 'words', 'scenes', 'grammar', 'reading', 'listening', 'writing', 'speaking', 'work', 'sounds', 'expressions', 'notebook', 'progress', 'placement'];
+  const ORDER = ['home', 'words', 'scenes', 'grammar', 'reading', 'listening', 'writing', 'speaking', 'work', 'retail', 'sounds', 'expressions', 'notebook', 'progress', 'placement'];
   E.tabs.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   /* First-visit welcome (3 short steps). */
   function intro() {

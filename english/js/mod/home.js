@@ -45,7 +45,7 @@
     const S = E.S, due = E.srs.due(E.mod.words ? E.mod.words.all.map(x => x.key) : []).length, goalPct = Math.min(100, Math.round(100 * E.todayXp() / S.goal));
     const tiles = [
       ['words', '📚', 'Words', 'الكلمات'], ['scenes', '🖼️', 'Picture scenes', 'مشاهد مصوّرة'], ['grammar', '🧩', 'Grammar', 'القواعد'], ['reading', '📖', 'Reading', 'القراءة'],
-      ['listening', '🎧', 'Listening', 'الاستماع'], ['writing', '✍️', 'Writing', 'الكتابة'], ['sounds', '🗣️', 'Sounds', 'النطق'], ['expressions', '💬', 'Expressions', 'تعابير وأفعال'], ['work', '💼', 'English for Work', 'الإنجليزية في العمل']
+      ['listening', '🎧', 'Listening', 'الاستماع'], ['writing', '✍️', 'Writing', 'الكتابة'], ['sounds', '🗣️', 'Sounds', 'النطق'], ['expressions', '💬', 'Expressions', 'تعابير وأفعال'], ['work', '💼', 'English for Work', 'الإنجليزية في العمل'], ['retail', '🛍️', 'English for Retail', 'الإنجليزية في المول']
     ];
     $('#view').innerHTML = `
     <div class="card"><div class="hello"><div style="font-size:3rem">👋</div><div style="flex:1"><h2 style="margin:0">أهلًا! Welcome</h2><div class="muted">اختر مستواك وابدأ. كل شيء بالعربية والإنجليزية.</div></div></div>
