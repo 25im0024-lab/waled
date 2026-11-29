@@ -204,7 +204,7 @@ meet|يقابل
 met|قابل
 visit|يزور
 travel|يسافر
-travelled|سافر
+traveled|سافر
 happen|يحدث
 happened|حدث
 change|يغيّر / تغيير

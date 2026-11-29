@@ -11,7 +11,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const GROUPS = [
   ['👋', 'الترحيب · Welcome', ['Good morning, and welcome to our store.', 'How can I help you today?', 'Please let me know if you need any help.', 'Thank you for visiting us. Have a nice day.']],
   ['📏', 'المقاس · Sizes', ['What size do you usually wear?', 'Would you like to try it on?', 'The fitting rooms are over there. You can take up to five items.', 'Let me check the stockroom for your size.', 'Do you have this in a bigger size?']],
-  ['💰', 'السعر والدفع · Price & payment', ['How much is this?', 'It\'s twenty per cent off today.', 'Would you like to pay by cash or by card?', 'Yes, we accept K-Net, credit cards and cash.', 'Here is your change, and here is your receipt.']],
+  ['💰', 'السعر والدفع · Price & payment', ['How much is this?', 'It\'s twenty percent off today.', 'Would you like to pay by cash or by card?', 'Yes, we accept K-Net, credit cards and cash.', 'Here is your change, and here is your receipt.']],
   ['🔄', 'الإرجاع · Returns', ['I\'d like to return this, please.', 'Do you have your receipt with you?', 'Would you prefer an exchange or a refund?', 'I\'m very sorry for the inconvenience.', 'I\'ll need to ask my manager for approval.']],
   ['🛍️', 'البيع · Selling', ['This would look great on you.', 'Do you have a budget in mind?', 'Would you like me to wrap it as a gift?', 'You don\'t have to decide now. I can hold it for you until tomorrow.']],
   ['📞', 'الهاتف · Phone', ['Hello, this is the store. How may I help you?', 'Let me check for you. Could you hold on a moment, please?', 'Could I have your name and phone number, please?', 'I\'m sorry, could you repeat that more slowly, please?']],

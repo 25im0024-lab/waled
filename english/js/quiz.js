@@ -32,7 +32,7 @@
       const pct = Math.round(100 * score / items.length), stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
       if (pct >= 70) E.xp(5);
       if (cfg.id) E.markDone(cfg.id, pct);
-      root.innerHTML = `<div class="qwrap card" style="text-align:center"><h2>${pct >= 70 ? 'أحسنت! Well done!' : 'استمر في التدرّب · Keep practising'}</h2><div class="stars" aria-label="${stars} stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div><div class="meter">${score} / ${items.length}</div><p class="muted">${pct}% · +${score * 2 + (pct >= 70 ? 5 : 0)} XP</p>
+      root.innerHTML = `<div class="qwrap card" style="text-align:center"><h2>${pct >= 70 ? 'أحسنت! Well done!' : 'استمر في التدرّب · Keep practicing'}</h2><div class="stars" aria-label="${stars} stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div><div class="meter">${score} / ${items.length}</div><p class="muted">${pct}% · +${score * 2 + (pct >= 70 ? 5 : 0)} XP</p>
         ${missed.length ? `<div style="text-align:start"><h3>راجع أخطاءك · Review</h3>${missed.slice(0, 6).map(m => `<div class="ex-item"><span class="en" dir="ltr">${esc(m.review || m.q || m.say || m.target || (m.words && m.a) || '')}</span><b class="en" dir="ltr">${esc(m.shown || (Array.isArray(m.a) ? m.a[0] : typeof m.a === 'string' ? m.a : ''))}</b></div>`).join('')}</div>` : ''}
         <div class="row" style="justify-content:center"><button class="primary" data-again>🔁 أعد · Again</button><button data-exit>خروج · Done</button></div></div>`;
       $('[data-again]', root).onclick = () => run(cfg); $('[data-exit]', root).onclick = () => cfg.onExit && cfg.onExit(pct);

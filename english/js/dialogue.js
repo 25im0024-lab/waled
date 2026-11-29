@@ -17,15 +17,15 @@
 
   /** Role-play: the app speaks the other roles; you speak yours. */
   function roleplay(root, d, role, back) {
-    let cancelled = false, ctl = null; const hist = [], scores = [];
-    E.onLeave(() => { cancelled = true; if (ctl) ctl.stop(); });
+    let canceled = false, ctl = null; const hist = [], scores = [];
+    E.onLeave(() => { canceled = true; if (ctl) ctl.stop(); });
     const c = cast(d);
     const bubble = (i, mine) => { const l = d.lines[i], sp = d.speakers[l[0]] || {}; return `<div class="bubble ${l[0] === 'A' ? '' : 'r'}"><div class="av">${sp.av || '🙂'}</div><div class="msg"><div class="en" dir="ltr">${esc(l[1])}</div><div class="ar" dir="rtl">${esc(l[2])}</div></div></div>`; };
-    const frame = (inner) => { root.innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><button class="sm" data-back>‹ خروج · Exit</button><span class="muted">${esc(d.title[0])} · أنت: <b>${esc((d.speakers[role] || {}).name || role)}</b> ${(d.speakers[role] || {}).av || ''}</span></div><div data-hist>${hist.join('')}</div>${inner}</div>`; $('[data-back]', root).onclick = () => { cancelled = true; if (ctl) ctl.stop(); back(); }; };
+    const frame = (inner) => { root.innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><button class="sm" data-back>‹ خروج · Exit</button><span class="muted">${esc(d.title[0])} · أنت: <b>${esc((d.speakers[role] || {}).name || role)}</b> ${(d.speakers[role] || {}).av || ''}</span></div><div data-hist>${hist.join('')}</div>${inner}</div>`; $('[data-back]', root).onclick = () => { canceled = true; if (ctl) ctl.stop(); back(); }; };
     const speakLine = i => new Promise(res => { ctl = E.tts.play([{ s: d.lines[i][0], t: d.lines[i][1] }], { cast: c, onEnd: res }); if (!E.tts.supported) res(); });
 
     async function step(i) {
-      if (cancelled) return;
+      if (canceled) return;
       if (i >= d.lines.length) return finish();
       const l = d.lines[i];
       if (l[0] !== role) {
@@ -40,7 +40,7 @@
         if (!E.canListen) { scores.push(100); hist.push(bubble(i)); return step(i + 1); }
         $('[data-res]', root).innerHTML = '<p class="muted">🎙️ أسمعك… Listening…</p>';
         const r = await E.listen({ lang: E.S.accent });
-        if (cancelled) return;
+        if (canceled) return;
         if (r.error) { $('[data-res]', root).innerHTML = `<p class="warn">لم أسمع بوضوح (${esc(r.error)}). حاول مرة أخرى · Try again.</p>`; return; }
         const df = E.compare(l[1], r.text), ok = df.score >= 75; E.beep(ok);
         $('[data-res]', root).innerHTML = `<p>${E.diffHtml(df)}</p><p class="muted">فهم المتصفح: “${esc(r.text)}” — ${df.score}%</p><div class="row" style="justify-content:center"><button data-again>🔁 أعد · Again</button><button class="primary" data-next>التالي › Next</button></div>`;

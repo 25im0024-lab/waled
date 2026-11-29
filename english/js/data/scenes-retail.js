@@ -12,7 +12,7 @@
     id: "boutique", level: "A2", icon: "🛍️", en: "Clothing store", ar: "متجر ملابس",
     bg: floor("#f3e8ff", "#d9c2a0"),
     objects: [
-      O("sale sign", "sale sign", "لافتة تخفيضات", "The sale sign says fifty per cent off.", "تقول لافتة التخفيضات خصم خمسين بالمئة.",
+      O("sale sign", "sale sign", "لافتة تخفيضات", "The sale sign says fifty percent off.", "تقول لافتة التخفيضات خصم خمسين بالمئة.",
         R(300, 22, 200, 70, "#dc2626", 10) + R(308, 30, 184, 54, "none", 6, 'stroke="#fff" stroke-width="3"') + T(400, 62, "SALE", 34, "#fff", "middle", 'font-weight="800"') + T(400, 80, "up to 50% off", 13, "#fee2e2") + L(360, 0, 360, 22, "#6b7280", 3) + L(440, 0, 440, 22, "#6b7280", 3), [300, 22, 200, 70]),
       O("fitting room", "fitting room", "غرفة قياس", "The fitting room is on the left.", "غرفة القياس على اليسار.",
         R(14, 108, 140, 240, "#e2e8f0", 6) + R(22, 116, 124, 224, "#7c3aed", 4) + [0, 1, 2, 3, 4, 5].map(i => L(34 + i * 20, 118, 34 + i * 20, 338, "#6d28d9", 3)).join("") + R(14, 100, 140, 14, "#475569", 4) + C(130, 230, 5, "#fde047") + T(84, 90, "FITTING", 14, "#475569", "middle", 'font-weight="700"'), [14, 100, 140, 248]),
@@ -46,7 +46,7 @@
     id: "shoestore", level: "A2", icon: "👟", en: "Shoe store", ar: "محل أحذية",
     bg: floor("#ecfeff", "#d6c4a8"),
     objects: [
-      O("sale sign", "sale sign", "لافتة تخفيضات", "Look at the sale sign. Shoes are thirty per cent off.", "انظر إلى لافتة التخفيضات. الأحذية بخصم ثلاثين بالمئة.",
+      O("sale sign", "sale sign", "لافتة تخفيضات", "Look at the sale sign. Shoes are thirty percent off.", "انظر إلى لافتة التخفيضات. الأحذية بخصم ثلاثين بالمئة.",
         R(290, 18, 220, 64, "#f97316", 10) + T(400, 52, "SHOES SALE", 28, "#fff", "middle", 'font-weight="800"') + T(400, 72, "30% off", 14, "#ffedd5") + L(350, 0, 350, 18, "#6b7280", 3) + L(450, 0, 450, 18, "#6b7280", 3), [290, 18, 220, 64]),
       O("sneakers", "sneakers", "حذاء رياضي", "These sneakers are light and comfortable.", "هذا الحذاء الرياضي خفيف ومريح.",
         R(30, 150, 240, 8, "#8b5a2b") + shoe(70, 100, "#2563eb"), [60, 98, 112, 54]),
@@ -69,7 +69,7 @@
     ]
   };
 
-  // Label positions for the "Show names" overlay (the default, box centre, would sit on top of the drawing)
+  // Label positions for the "Show names" overlay (the default, box center, would sit on top of the drawing)
   const LAB = {
     boutique: { "sale sign": [400, 112], "price tag": [548, 308], handbag: [604, 364], shelf: [660, 270], "clothes rack": [380, 322], hanger: [182, 110] },
     shoestore: { "sale sign": [400, 106], sneakers: [118, 182], "high heels": [228, 182], boots: [364, 182], sandals: [478, 182], slippers: [690, 182], "foot measure": [548, 452] }

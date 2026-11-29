@@ -4,7 +4,7 @@
   const T = (id, level, icon, en, ar, words) => ({ id, level, icon, en, ar, words });
   const topics = [
     /* ================= A1 ================= */
-    T("colors", "A1", "🎨", "Colours", "الألوان", [
+    T("colors", "A1", "🎨", "Colors", "الألوان", [
       ["red", "أحمر", "🔴", "The apple is red.", "التفاحة حمراء."], ["blue", "أزرق", "🔵", "The sky is blue.", "السماء زرقاء."],
       ["green", "أخضر", "🟢", "The tree is green.", "الشجرة خضراء."], ["yellow", "أصفر", "🟡", "The sun is yellow.", "الشمس صفراء."],
       ["black", "أسود", "⚫", "I have a black cat.", "عندي قطة سوداء."], ["white", "أبيض", "⚪", "The milk is white.", "الحليب أبيض."],
@@ -49,7 +49,7 @@
       ["foot", "قدم", "🦶", "My foot hurts.", "قدمي تؤلمني."], ["tooth", "سنّ", "🦷", "I have a bad tooth.", "عندي سنّ مؤلمة."],
       ["hair", "شعر", "💇", "She has long hair.", "شعرها طويل."]]),
     T("clothes", "A1", "👕", "Clothes", "الملابس", [
-      ["shirt", "قميص", "👕", "This shirt is new.", "هذا القميص جديد."], ["trousers", "بنطال", "👖", "These trousers are too long.", "هذا البنطال طويل جدًا."],
+      ["shirt", "قميص", "👕", "This shirt is new.", "هذا القميص جديد."], ["pants", "بنطال", "👖", "These pants are too long.", "هذا البنطال طويل جدًا."],
       ["dress", "فستان", "👗", "She wears a red dress.", "ترتدي فستانًا أحمر."], ["shoes", "حذاء", "👟", "I need new shoes.", "أحتاج حذاءً جديدًا."],
       ["hat", "قبّعة", "🧢", "He wears a hat.", "يرتدي قبعة."], ["coat", "معطف", "🧥", "Take your coat. It's cold.", "خذ معطفك. الجو بارد."],
       ["socks", "جوارب", "🧦", "I lost my socks.", "أضعتُ جواربي."], ["scarf", "وشاح", "🧣", "Wear a scarf in winter.", "ارتدِ وشاحًا في الشتاء."],
@@ -73,7 +73,7 @@
       ["wake up", "يستيقظ", "⏰", "I wake up at six.", "أستيقظ في السادسة."], ["brush", "ينظّف (بالفرشاة)", "🪥", "I brush my teeth twice a day.", "أنظّف أسناني مرتين في اليوم."],
       ["have breakfast", "يتناول الفطور", "🍳", "We have breakfast at seven.", "نتناول الفطور في السابعة."], ["go to work", "يذهب إلى العمل", "💼", "He goes to work by bus.", "يذهب إلى العمل بالحافلة."],
       ["study", "يدرس", "📚", "I study English every day.", "أدرس الإنجليزية كل يوم."], ["cook", "يطبخ", "👩‍🍳", "She cooks dinner.", "هي تطبخ العشاء."],
-      ["clean", "ينظّف", "🧹", "I clean my room on Fridays.", "أنظّف غرفتي أيام الجمعة."], ["watch", "يشاهد", "📺", "They watch a film.", "يشاهدون فيلمًا."],
+      ["clean", "ينظّف", "🧹", "I clean my room on Fridays.", "أنظّف غرفتي أيام الجمعة."], ["watch", "يشاهد", "📺", "They watch a movie.", "يشاهدون فيلمًا."],
       ["sleep", "ينام", "😴", "I sleep eight hours.", "أنام ثماني ساعات."], ["call", "يتّصل", "📞", "I call my mother every day.", "أتصل بأمي كل يوم."]]),
     T("time", "A2", "📅", "Days and time", "الأيام والوقت", [
       ["Monday", "الاثنين", "📅", "I have English class on Monday.", "عندي حصة إنجليزي يوم الاثنين."], ["Tuesday", "الثلاثاء", "📅", "We meet on Tuesday.", "نلتقي يوم الثلاثاء."],
@@ -110,12 +110,12 @@
       ["firefighter", "رجل إطفاء", "🧑‍🚒", "The firefighter is brave.", "رجل الإطفاء شجاع."], ["lawyer", "محامٍ", "⚖️", "A lawyer knows the law.", "المحامي يعرف القانون."],
       ["driver", "سائق", "🚕", "The driver is waiting.", "السائق ينتظر."], ["artist", "فنّان", "🎨", "She is an artist.", "هي فنّانة."]]),
     T("hobbies", "A2", "⚽", "Hobbies and sport", "الهوايات والرياضة", [
-      ["football", "كرة القدم", "⚽", "We play football on Friday.", "نلعب كرة القدم يوم الجمعة."], ["swimming", "السباحة", "🏊", "I like swimming.", "أحب السباحة."],
+      ["soccer", "كرة القدم", "⚽", "We play soccer on Friday.", "نلعب كرة القدم يوم الجمعة."], ["swimming", "السباحة", "🏊", "I like swimming.", "أحب السباحة."],
       ["reading", "القراءة", "📖", "Reading is my hobby.", "القراءة هوايتي."], ["cooking", "الطبخ", "🍳", "She loves cooking.", "هي تحب الطبخ."],
       ["painting", "الرسم (بالألوان)", "🎨", "He enjoys painting.", "هو يستمتع بالرسم."], ["music", "الموسيقى", "🎵", "I listen to music.", "أستمع إلى الموسيقى."],
       ["cycling", "ركوب الدراجات", "🚴", "Cycling is good for you.", "ركوب الدراجات مفيد لك."], ["running", "الجري", "🏃", "I go running in the morning.", "أذهب للجري في الصباح."],
       ["gaming", "ألعاب الفيديو", "🎮", "He likes gaming.", "هو يحب ألعاب الفيديو."], ["photography", "التصوير", "📷", "She loves photography.", "هي تحب التصوير."],
-      ["fishing", "صيد السمك", "🎣", "My father goes fishing.", "أبي يذهب لصيد السمك."], ["travelling", "السفر", "🧳", "I love travelling.", "أحب السفر."]]),
+      ["fishing", "صيد السمك", "🎣", "My father goes fishing.", "أبي يذهب لصيد السمك."], ["traveling", "السفر", "🧳", "I love traveling.", "أحب السفر."]]),
     T("feelings", "A2", "😀", "Feelings", "المشاعر", [
       ["happy", "سعيد", "😀", "I'm happy today.", "أنا سعيد اليوم."], ["sad", "حزين", "😢", "She is sad.", "هي حزينة."],
       ["angry", "غاضب", "😠", "He is angry.", "هو غاضب."], ["tired", "متعب", "😴", "I'm very tired.", "أنا متعب جدًا."],
@@ -169,7 +169,7 @@
       ["university", "جامعة", "🏛️", "She studies at university.", "هي تدرس في الجامعة."], ["certificate", "شهادة (إثبات)", "📜", "I got a certificate.", "حصلتُ على شهادة."],
       ["research", "بحث علمي", "🔬", "He does research on energy.", "يجري بحثًا عن الطاقة."], ["grade", "درجة / علامة", "💯", "I got a good grade.", "حصلتُ على درجة جيدة."]]),
     T("personality", "B1", "🙂", "Personality", "الشخصية", [
-      ["friendly", "ودود", "😊", "Our neighbours are friendly.", "جيراننا ودودون."], ["shy", "خجول", "🙈", "He is shy with new people.", "هو خجول مع الناس الجدد."],
+      ["friendly", "ودود", "😊", "Our neighbors are friendly.", "جيراننا ودودون."], ["shy", "خجول", "🙈", "He is shy with new people.", "هو خجول مع الناس الجدد."],
       ["honest", "صادق", "🤝", "An honest person tells the truth.", "الشخص الصادق يقول الحقيقة."], ["polite", "مهذّب", "🙏", "Be polite to everyone.", "كن مهذبًا مع الجميع."],
       ["generous", "كريم", "🎁", "She is very generous.", "هي كريمة جدًا."], ["lazy", "كسول", "🦥", "I feel lazy on Sundays.", "أشعر بالكسل أيام الأحد."],
       ["patient", "صبور", "⏳", "Teachers must be patient.", "على المعلمين أن يكونوا صبورين."], ["creative", "مبدع", "🎨", "She has creative ideas.", "عندها أفكار مبدعة."],

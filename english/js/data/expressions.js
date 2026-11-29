@@ -43,7 +43,7 @@
     ['carry on', 'يستمر', '➡️', 'Please carry on with your work.', 'تابع عملك من فضلك.', 'B1'],
     ['fill in', 'يملأ (نموذجًا)', '📝', 'Fill in this form, please.', 'املأ هذا النموذج من فضلك.', 'A2'],
     ['hand in', 'يسلّم (واجبًا)', '📄', 'Hand in your homework on Monday.', 'سلّم واجبك يوم الاثنين.', 'A2'],
-    ['run out of', 'ينفد منه', '⛽', 'We ran out of petrol.', 'نفد منّا البنزين.', 'B1'],
+    ['run out of', 'ينفد منه', '⛽', 'We ran out of gas.', 'نفد منّا البنزين.', 'B1'],
     ['work out', 'يحلّ / يتمرّن', '🧮', 'I work out at the gym twice a week.', 'أتمرّن في النادي مرتين أسبوعيًا.', 'B1'],
     ['call off', 'يلغي', '❌', 'They called off the meeting.', 'ألغوا الاجتماع.', 'B1'],
     ['put off', 'يؤجّل', '⏳', 'Don\'t put off your homework.', 'لا تؤجّل واجبك.', 'B1'],
