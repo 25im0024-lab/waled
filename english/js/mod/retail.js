@@ -81,7 +81,7 @@
 
   E.makeUnits({
     id: "retail", label: "المول", icon: "🛍️", order: 85, prefix: "rt", units: R.units, wordsTopic: "rt-store", wordsLabel: "مفردات المتجر · Store words",
-    title: ["English for Retail", "الإنجليزية في المول"], pdf: { href: "guide/english-for-retail.pdf", name: "English-for-Retail-guide.pdf" },
+    title: ["English for Retail", "الإنجليزية في المول"], pdf: { href: "guide/english-for-retail.pdf", name: "English-for-Retail-guide.pdf" }, pdf2: { href: "guide/retail-pocket-card.pdf", name: "Retail-pocket-card.pdf", label: "بطاقة الجيب (صفحة واحدة)" },
     intro: "للعاملين في المولات والمتاجر في الكويت: الملابس والألوان والمقاسات والأحذية، والتعامل مع الزبون والمدير والزميل، والتسويق والعروض، ومقابلات العمل. الهدف: أن تبدأ العمل وتندمج بسرعة. الأسعار بالدينار الكويتي (KD) والفلس.",
     extras: [
       { label: "🤵 أسئلة المقابلة · Interview", run: interview },
