@@ -1,0 +1,1 @@
+{ "name": "petro-english-tools", "private": true, "scripts": { "validate": "node validate-data.js", "test": "node validate-data.js && node e2e/run.js" }, "devDependencies": { "playwright": "^1.56.0" } }

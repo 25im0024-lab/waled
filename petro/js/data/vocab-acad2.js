@@ -1,0 +1,123 @@
+/* Academic vocabulary, part 2 — verbs, adjectives, thesis and publication.
+   Row: [english, arabic, example EN, example AR, emoji?] */
+(function () {
+  "use strict";
+  const E = window.EL;
+  const T = (id, level, icon, en, ar, rows) => E.vocabAdd(id, level, icon, en, ar, rows.map(r => [r[0], r[1], r[4] || icon, r[2], r[3]]));
+
+  T("acad-verbs", "ACAD", "⚙️", "Verbs for methods and results", "أفعال المنهج والنتائج", [
+    ["achieve", "يحقّق", "The new fluid achieved a higher conductivity.", "حقّق المائع الجديد توصيلية أعلى."],
+    ["apply", "يطبّق", "We applied a constant shear rate for five minutes.", "طبّقنا معدل قص ثابتًا لمدة خمس دقائق."],
+    ["characterize", "يصف خصائص", "The gel was characterized by rheology and microscopy.", "وُصفت خصائص الهلام بالريولوجيا والمجهر."],
+    ["conduct", "يُجري", "All experiments were conducted at atmospheric pressure.", "أُجريت كل التجارب عند الضغط الجوي."],
+    ["determine", "يحدد", "We determined the optimum concentration.", "حددنا التركيز الأمثل."],
+    ["enhance", "يعزّز", "The additive enhances the stability.", "يعزّز المضاف الثبات."],
+    ["exhibit", "يُظهر", "The sample exhibited shear thinning behavior.", "أظهرت العينة سلوك ترقّق بالقص."],
+    ["facilitate", "ييسّر", "Surfactants facilitate the formation of droplets.", "تيسّر المواد الفعّالة سطحيًا تكوين القطيرات."],
+    ["obtain", "يحصل على", "We obtained a clear, single-phase system.", "حصلنا على نظام صافٍ أحادي الطور."],
+    ["perform", "ينفّذ / يؤدّي", "The tests were performed in triplicate.", "نُفّذت الاختبارات ثلاث مرات."],
+    ["predict", "يتنبأ", "The model predicts the viscosity within five percent.", "يتنبأ النموذج باللزوجة ضمن خمسة بالمئة."],
+    ["reduce", "يخفّض", "Higher temperature reduces viscosity.", "تخفض الحرارة الأعلى اللزوجة."],
+    ["retain", "يحتفظ بـ", "The gel retained its structure after shearing.", "احتفظ الهلام ببنيته بعد القص."],
+    ["select", "يختار", "We selected three concentrations for further study.", "اخترنا ثلاثة تراكيز لمزيد من الدراسة."],
+    ["undergo", "يخضع لـ", "The polymer undergoes degradation at high temperature.", "يخضع البوليمر للتحلّل عند الحرارة العالية."],
+    ["utilize", "يستخدم", "This method utilizes a low-cost polymer.", "تستخدم هذه الطريقة بوليمرًا منخفض التكلفة."],
+    ["verify", "يتحقق من", "We verified the results with a second instrument.", "تحققنا من النتائج بجهاز ثانٍ."],
+    ["vary", "يتغيّر / يغيّر", "The concentration was varied from 0.1 to 1 percent.", "غُيّر التركيز من 0.1 إلى 1 بالمئة."],
+    ["optimize", "يحسّن إلى الحد الأمثل", "We optimized the ratio of surfactant to oil.", "حسّنا نسبة المادة الفعّالة إلى الزيت إلى الحد الأمثل."],
+    ["investigate", "يستقصي", "We investigated the effect of temperature.", "استقصينا تأثير الحرارة."],
+    ["exceed", "يتجاوز", "The pressure exceeded the design limit.", "تجاوز الضغط حد التصميم."],
+    ["maintain", "يُبقي / يحافظ على", "The temperature was maintained at 25 degrees.", "حُفظت درجة الحرارة عند 25 درجة."],
+    ["monitor", "يراقب", "We monitored the viscosity continuously.", "راقبنا اللزوجة باستمرار."],
+    ["modify", "يعدّل", "The polymer was chemically modified.", "عُدّل البوليمر كيميائيًا."],
+    ["replace", "يستبدل", "We replaced the synthetic polymer with a natural one.", "استبدلنا البوليمر الصناعي ببوليمر طبيعي."],
+    ["decrease", "يقلّ", "The residue decreased significantly.", "قلّت البقايا بدرجة كبيرة."],
+    ["occur", "يحدث", "Phase separation occurs above 60 degrees.", "يحدث انفصال الأطوار فوق 60 درجة."],
+    ["remove", "يزيل", "Air bubbles were removed by degassing.", "أُزيلت فقاعات الهواء بنزع الغاز."]
+  ]);
+
+  T("acad-adj", "ACAD", "🏷️", "Academic adjectives", "صفات أكاديمية", [
+    ["relevant", "ذو صلة", "Only relevant studies are included.", "تُدرج الدراسات ذات الصلة فقط."],
+    ["adequate", "كافٍ", "The sample size was adequate.", "كان حجم العيّنة كافيًا."],
+    ["appropriate", "مناسب", "An appropriate model was chosen.", "اختير نموذج مناسب."],
+    ["comprehensive", "شامل", "This is a comprehensive review of the literature.", "هذه مراجعة شاملة للأدبيات."],
+    ["fundamental", "أساسي", "A fundamental question remains unanswered.", "ما زال سؤال أساسي دون إجابة."],
+    ["inherent", "كامن / متأصّل", "Inherent variability limits precision.", "يحدّ التباين المتأصّل من الضبط."],
+    ["potential", "محتمل / إمكانية", "The fluid has potential for field use.", "للمائع إمكانية للاستخدام الحقلي."],
+    ["viable", "قابل للتطبيق", "This is a viable alternative to synthetic polymers.", "هذا بديل قابل للتطبيق للبوليمرات الصناعية."],
+    ["robust", "متين / قويّ", "The method is robust to small changes.", "الطريقة متينة أمام التغيّرات الصغيرة."],
+    ["reliable", "موثوق", "Reliable data require calibrated instruments.", "تتطلب البيانات الموثوقة أجهزة معايَرة."],
+    ["valid", "صالح / صحيح", "The result is valid only for this range.", "النتيجة صالحة لهذا المدى فقط."],
+    ["consistent", "متّسق", "The results were consistent between runs.", "كانت النتائج متسقة بين التشغيلات."],
+    ["sufficient", "كافٍ", "Sufficient time was allowed for hydration.", "أُتيح وقت كافٍ للترطيب."],
+    ["subsequent", "لاحق", "Subsequent tests confirmed the result.", "أكدت الاختبارات اللاحقة النتيجة."],
+    ["previous", "سابق", "Previous studies reported similar values.", "أفادت دراسات سابقة بقيم مشابهة."],
+    ["initial", "أولي", "The initial viscosity was 300 centipoise.", "كانت اللزوجة الأولية 300 سنتي بويز."],
+    ["final", "نهائي", "The final concentration was 0.5 percent.", "كان التركيز النهائي 0.5 بالمئة."],
+    ["optimum", "أمثل", "The optimum ratio was found to be 2 to 1.", "وُجدت النسبة المثلى 2 إلى 1."],
+    ["typical", "نموذجي", "Typical values range from 10 to 100.", "تتراوح القيم النموذجية من 10 إلى 100."],
+    ["complex", "معقّد", "Fracture growth is a complex process.", "نمو الشق عملية معقدة."],
+    ["practical", "عملي", "The method must be practical for field use.", "يجب أن تكون الطريقة عملية للاستخدام الحقلي."],
+    ["experimental", "تجريبي", "The experimental results agree with the model.", "تتفق النتائج التجريبية مع النموذج."],
+    ["theoretical", "نظري", "A theoretical analysis is presented.", "تُقدَّم دراسة تحليلية نظرية."],
+    ["negligible", "مهمل / ضئيل", "The effect of pressure was negligible.", "كان تأثير الضغط ضئيلًا."],
+    ["substantial", "كبير / جوهري", "There was a substantial reduction in residue.", "حدث انخفاض كبير في البقايا."],
+    ["marginal", "هامشي", "The improvement was only marginal.", "كان التحسن هامشيًا فقط."]
+  ]);
+
+  T("acad-thesis", "ACAD", "🎓", "Thesis and publication", "الرسالة والنشر", [
+    ["abstract", "ملخّص", "The abstract should not exceed 250 words.", "يجب ألا يتجاوز الملخّص 250 كلمة."],
+    ["introduction", "المقدمة", "The introduction states the research gap.", "تذكر المقدمة الفجوة البحثية."],
+    ["literature review", "مراجعة الأدبيات", "The literature review summarizes previous work.", "تلخّص مراجعة الأدبيات الأعمال السابقة."],
+    ["methodology", "المنهجية", "The methodology is described in Chapter 3.", "تُوصف المنهجية في الفصل الثالث."],
+    ["materials and methods", "المواد والطرق", "The materials and methods section lists all chemicals.", "يسرد قسم المواد والطرق كل المواد الكيميائية."],
+    ["results", "النتائج", "The results are shown in Table 2.", "تظهر النتائج في الجدول 2."],
+    ["discussion", "المناقشة", "The discussion explains why the viscosity dropped.", "تشرح المناقشة سبب انخفاض اللزوجة."],
+    ["conclusion", "الخاتمة", "The conclusion summarizes the main findings.", "تلخّص الخاتمة أهم النتائج."],
+    ["future work", "أعمال مستقبلية", "Future work should include field trials.", "ينبغي أن تشمل الأعمال المستقبلية تجارب حقلية."],
+    ["reference", "مرجع", "Every claim needs a reference.", "كل ادعاء يحتاج إلى مرجع."],
+    ["citation", "اقتباس / استشهاد", "Use the correct citation style.", "استخدم نمط الاستشهاد الصحيح."],
+    ["bibliography", "قائمة المراجع", "The bibliography lists all sources.", "تسرد قائمة المراجع كل المصادر."],
+    ["appendix", "ملحق", "The raw data are in the appendix.", "البيانات الخام في الملحق."],
+    ["figure", "شكل", "Figure 1 shows the experimental setup.", "يبيّن الشكل 1 الإعداد التجريبي."],
+    ["caption", "تعليق الشكل", "Each figure needs a clear caption.", "يحتاج كل شكل إلى تعليق واضح."],
+    ["manuscript", "مخطوطة (الورقة قبل النشر)", "The manuscript was submitted to a journal.", "قُدّمت المخطوطة إلى مجلة."],
+    ["peer review", "تحكيم الأقران", "Peer review improves the quality of papers.", "يحسّن تحكيم الأقران جودة الأوراق."],
+    ["reviewer", "محكّم", "Reviewer 2 asked for more data.", "طلب المحكّم الثاني مزيدًا من البيانات."],
+    ["revision", "تعديل", "The revision addresses all comments.", "يعالج التعديل كل التعليقات."],
+    ["journal", "مجلة علمية", "The paper was published in an international journal.", "نُشرت الورقة في مجلة دولية."],
+    ["proceedings", "وقائع المؤتمر", "The paper appeared in the conference proceedings.", "ظهرت الورقة في وقائع المؤتمر."],
+    ["impact factor", "معامل التأثير", "The journal has a high impact factor.", "للمجلة معامل تأثير مرتفع."],
+    ["supervisor", "مشرف", "My supervisor reviewed the draft.", "راجع مشرفي المسوّدة."],
+    ["committee", "لجنة", "The thesis committee has three members.", "تضم لجنة الرسالة ثلاثة أعضاء."],
+    ["viva", "مناقشة شفوية", "The viva lasted two hours.", "استمرت المناقشة الشفوية ساعتين."],
+    ["plagiarism", "انتحال علمي", "Plagiarism is a serious offense.", "الانتحال العلمي مخالفة جسيمة."],
+    ["originality", "الأصالة", "Originality is essential for a thesis.", "الأصالة ضرورية للرسالة."],
+    ["acknowledgments", "شكر وتقدير", "The acknowledgments thank the funding agency.", "تشكر فقرة الشكر والتقدير الجهة الممولة."],
+    ["keyword", "كلمة مفتاحية", "Choose five keywords for the paper.", "اختر خمس كلمات مفتاحية للورقة."],
+    ["co-author", "مؤلف مشارك", "Each co-author approved the final version.", "وافق كل مؤلف مشارك على النسخة النهائية."]
+  ]);
+
+  T("acad-stats", "ACAD", "📈", "Statistics and data analysis", "الإحصاء وتحليل البيانات", [
+    ["p-value", "قيمة p", "A p-value below 0.05 is considered significant.", "تُعدّ قيمة p الأقل من 0.05 ذات دلالة."],
+    ["confidence interval", "فترة الثقة", "The 95 percent confidence interval was narrow.", "كانت فترة الثقة 95 بالمئة ضيقة."],
+    ["sample size", "حجم العيّنة", "A larger sample size improves the reliability.", "يحسّن حجم العيّنة الأكبر الموثوقية."],
+    ["normal distribution", "التوزيع الطبيعي", "The data follow a normal distribution.", "تتبع البيانات التوزيع الطبيعي."],
+    ["variance", "التباين", "The variance between replicates was small.", "كان التباين بين المكررات صغيرًا."],
+    ["coefficient of determination", "معامل التحديد", "The coefficient of determination was 0.98.", "كان معامل التحديد 0.98."],
+    ["linear fit", "توفيق خطي", "A linear fit describes the data well.", "يصف التوفيق الخطي البيانات جيدًا."],
+    ["curve fitting", "ملاءمة المنحنى", "Curve fitting gave the model parameters.", "أعطت ملاءمة المنحنى معاملات النموذج."],
+    ["residuals", "البواقي", "The residuals were randomly distributed.", "كانت البواقي موزعة عشوائيًا."],
+    ["independent variable", "متغيّر مستقل", "Temperature is the independent variable.", "الحرارة هي المتغيّر المستقل."],
+    ["dependent variable", "متغيّر تابع", "Viscosity is the dependent variable.", "اللزوجة هي المتغيّر التابع."],
+    ["null hypothesis", "الفرضية الصفرية", "We rejected the null hypothesis.", "رفضنا الفرضية الصفرية."],
+    ["trend line", "خط الاتجاه", "A trend line was added to the plot.", "أُضيف خط اتجاه إلى الرسم."],
+    ["scatter plot", "مخطط تبعثر", "The scatter plot shows a positive correlation.", "يُظهر مخطط التبعثر ارتباطًا موجبًا."],
+    ["histogram", "مدرّج تكراري", "The histogram shows the droplet size distribution.", "يُظهر المدرّج التكراري توزيع حجم القطيرات."],
+    ["logarithmic scale", "مقياس لوغاريتمي", "Plot the viscosity on a logarithmic scale.", "ارسم اللزوجة على مقياس لوغاريتمي."],
+    ["axis", "محور", "The horizontal axis shows the shear rate.", "يُظهر المحور الأفقي معدل القص."],
+    ["legend", "مفتاح الرسم", "The legend identifies each curve.", "يحدد مفتاح الرسم كل منحنى."],
+    ["dataset", "مجموعة بيانات", "The dataset contains 120 measurements.", "تحتوي مجموعة البيانات على 120 قياسًا."],
+    ["software", "برنامج", "Data were analyzed using statistical software.", "حُلّلت البيانات باستخدام برنامج إحصائي."]
+  ]);
+})();
